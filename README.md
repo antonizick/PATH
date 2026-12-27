@@ -63,8 +63,8 @@ Ubuntu, Debian, Fedora or Arch, in a terminal. Clone it anywhere; a folder in yo
 <!-- doc-run: quickstart -->
 
 ```bash
-git clone https://github.com/antonizick/aivu.git
-cd aivu
+git clone https://github.com/antonizick/PATH.git
+cd PATH
 bash install.sh
 ```
 
