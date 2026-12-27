@@ -1,0 +1,76 @@
+# PATH installer: every question a person answers, in one place.
+# Wording is from docs/history/DEPLOYMENT_PLAN.md §5, with Q2 amended for the
+# four providers and hardware tiers (spec §10.1 A3, ADR-0016) and Q4 replaced
+# by the narration voice question (ADR-0017).
+#
+# Format: "@@ name" starts a block; {{NAME}} is filled in by
+# install/lib/questions.sh, and a line holding only a placeholder that is
+# empty is left out. Lines starting with # are comments.
+
+@@ q1
+How will people reach this PATH?
+
+  1) A domain name I own          e.g. path.example.com, already pointed at this machine
+                                  → automatic HTTPS, no browser warnings{{REC_DOMAIN}}
+  2) This machine's IP address    {{IP}}
+                                  → HTTPS with a self-signed certificate; every
+                                    visitor sees a one-time browser warning
+  3) Only this computer           http://localhost:{{FRONTEND_PORT}}, not reachable from anywhere else{{REC_LOCAL}}
+
+1 and 2 run PATH from /opt/aivu as its own user (the installer can move it there).
+
+@@ q1_domain_unresolved
+{{DOMAIN}} does not point anywhere yet.
+Create a DNS "A" record for it with this machine's public address, wait a few
+minutes, then run the installer again. Without it, getting the HTTPS
+certificate fails later.
+
+@@ q1_domain_mismatch
+{{DOMAIN}} points to {{RESOLVED}}, but this machine's addresses are {{LOCAL_IPS}}.
+That is fine if {{RESOLVED}} is this machine's public address (a cloud server
+behind NAT). Otherwise fix the DNS "A" record first, or getting the HTTPS
+certificate fails later.
+
+@@ q2
+How should PATH think?
+PATH needs an AI model to teach, grade answers and write lessons.
+
+  1) Local models                 free and private; the AI runs on this machine{{REC_LOCAL}}
+                                  {{LOCAL_DETAIL}}
+                                  {{LOCAL_NOTE}}
+  2) OpenRouter                   one account, many hosted models, pay per use{{REC_OPENROUTER}}
+                                  → PATH picks a measured "Best value" model for you
+  3) AWS Bedrock                  your AWS account, pay per use, no GPU needed
+  4) Other OpenAI-compatible      OpenAI, LM Studio, vLLM, a llama.cpp server… (address + key)
+  5) Decide later                 installs everything else; choose in Admin → Model Router
+
+Hosted providers bill per use; PATH keeps a weekly spending budget per user.
+
+@@ q3
+Admin account
+The first administrator. Registration stays closed: you invite everyone else.
+
+@@ q3_password_rules
+Choose a password of at least 12 characters that is not a common or default
+password. It is not stored by the installer.
+
+@@ q4
+Narration voice
+PATH reads lessons and slide decks aloud.
+
+  1) Piper                        free, private, works offline on any machine; a clear, steady
+                                  synthetic voice. Nothing leaves this computer. [recommended]
+  2) Premium voice, OpenRouter    a natural studio-quality voice (ElevenLabs and others) with an
+                                  OpenRouter key; about $0.04 to $0.40 for a 12-minute deck
+  3) ElevenLabs, your own key     ElevenLabs directly; billed to your ElevenLabs plan
+
+A premium voice sends the text of each narrated slide to that company (through OpenRouter, only
+by routes that keep no copy), costs money per deck and has its own daily spending cap. Piper speaks whenever the
+premium voice cannot (no key, no network, the cap). A deck is voiced once and kept, so
+playing it never costs again. Change any of this in Admin → Speech.
+
+@@ q5
+Start with a demo course?
+
+  1) Yes    one short course with a narrated slide deck you can play right away [recommended]
+  2) No     start with an empty PATH

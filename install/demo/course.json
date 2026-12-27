@@ -1,0 +1,229 @@
+{
+  "demo_id": "path-demo-memory",
+  "version": 1,
+  "title": "How Memory Works: Learning That Sticks",
+  "subject": "Learning science",
+  "description": "A short demo course from PATH. Three lessons on why we forget and how to remember more for less effort: the forgetting curve, retrieval practice and spacing. Lesson 1 has a narrated slide deck you can play now.",
+  "sources": [
+    {
+      "key": "ebbinghaus-forgetting",
+      "title": "Ebbinghaus, Memory (1885), ch. VII: Retention and Obliviscence as a Function of the Time",
+      "file": "sources/ebbinghaus-1885-ch7-forgetting.txt",
+      "url": "http://psychclassics.yorku.ca/Ebbinghaus/memory7.htm"
+    },
+    {
+      "key": "ebbinghaus-repetition",
+      "title": "Ebbinghaus, Memory (1885), ch. VIII: Retention as a Function of Repeated Learning",
+      "file": "sources/ebbinghaus-1885-ch8-repetition.txt",
+      "url": "http://psychclassics.yorku.ca/Ebbinghaus/memory8.htm"
+    },
+    {
+      "key": "james-talks",
+      "title": "William James, Talks to Teachers on Psychology (1899), ch. XII: Memory",
+      "file": "sources/james-1899-talks-to-teachers-memory.txt",
+      "url": "https://www.gutenberg.org/ebooks/16287"
+    },
+    {
+      "key": "james-principles",
+      "title": "William James, The Principles of Psychology (1890), ch. XVI: Memory (excerpt)",
+      "file": "sources/james-1890-principles-memory.txt",
+      "url": "https://www.gutenberg.org/ebooks/57628"
+    }
+  ],
+  "modules": [
+    {
+      "title": "How Memory Works",
+      "summary": "Why we forget, and the two habits that beat forgetting: retrieval and spacing.",
+      "lessons": [
+        {
+          "uid": "demomem00001",
+          "title": "The forgetting curve",
+          "file": "lessons/1-forgetting-curve.md",
+          "objectives": [
+            "Describe the shape of the forgetting curve",
+            "Explain how the method of savings measures memory"
+          ],
+          "resources": ["Ebbinghaus, Memory (1885), ch. VII"],
+          "citations": [
+            {
+              "source": "ebbinghaus-forgetting",
+              "quote": "One hour after the end of the learning, the forgetting had already progressed so far that one half the amount of the original work had to be expended before the series could be reproduced again"
+            }
+          ],
+          "deck": {
+            "version": 1,
+            "title": "The forgetting curve",
+            "subtitle": "Module 1 · Lesson 1",
+            "author": "PATH demo course",
+            "animation_speed": "default",
+            "slides": [
+              {
+                "type": "title",
+                "heading": "The forgetting curve",
+                "subtitle": "Why we forget, and how fast",
+                "lede": "The first person to measure memory found that forgetting has a shape.",
+                "tags": ["Learning science", "Demo"],
+                "narration": "Welcome to PATH. This short lesson is about something everyone does: forgetting. More than a century ago, one psychologist decided to measure it, and what he found shapes how PATH helps you learn."
+              },
+              {
+                "type": "definition",
+                "heading": "Measuring memory",
+                "term": "The method of savings",
+                "definition": "Learn a list, wait, then learn it again. The time you save the second time measures what your memory kept.",
+                "items": ["Hermann Ebbinghaus, 1879 to 1880", "163 double tests on lists of nonsense syllables"],
+                "narration": "In 1879, Hermann Ebbinghaus learned lists of nonsense syllables by heart, waited, and learned them again. The time he saved on the second learning told him how much his memory had kept, even when he could not recall a single syllable."
+              },
+              {
+                "type": "stat",
+                "heading": "What was left",
+                "subtitle": "Saved effort when relearning",
+                "stats": [
+                  {"value": "½", "label": "after 1 hour"},
+                  {"value": "⅓", "label": "after 1 day"},
+                  {"value": "⅕", "label": "after 1 month"}
+                ],
+                "narration": "After one hour, about half of the original effort was already lost. After a day, about a third remained. But then forgetting slowed right down: after a whole month, a fifth was still there."
+              },
+              {
+                "type": "statement",
+                "heading": "The shape",
+                "statement": "Forgetting is steep at first, then slow.",
+                "note": "Most of the loss happens in the first hours.",
+                "narration": "That is the forgetting curve. It drops steeply at first and then flattens out. Most of what we lose, we lose in the first few hours."
+              },
+              {
+                "type": "content-list",
+                "heading": "What this means for you",
+                "items": [
+                  "Forgetting is normal, not a failure",
+                  "A forgotten memory still speeds relearning",
+                  "An early review does the most work"
+                ],
+                "narration": "So expect to forget, and do not take it as a sign that you are bad at learning. A memory you cannot recall still makes relearning faster. And because forgetting is steepest early, a short review soon after learning does the most good."
+              },
+              {
+                "type": "closing",
+                "heading": "Next: retrieval practice",
+                "closing_body": "PATH's tests and reviews catch each memory on its way down the curve.",
+                "closing_line": "Expect to forget. Plan to review.",
+                "narration": "That is why PATH asks you questions after a lesson and brings topics back on the Review screen. In the next lesson, you will see why recalling something beats reading it again."
+              }
+            ]
+          }
+        },
+        {
+          "uid": "demomem00002",
+          "title": "Retrieval practice",
+          "file": "lessons/2-retrieval-practice.md",
+          "objectives": [
+            "Explain why recalling beats re-reading",
+            "Apply retrieval practice to your own study"
+          ],
+          "resources": ["James, The Principles of Psychology (1890), ch. XVI", "James, Talks to Teachers (1899), ch. XII"],
+          "citations": [
+            {
+              "source": "james-principles",
+              "quote": "A curious peculiarity of our memory is that things are impressed better by active than by passive repetition."
+            },
+            {
+              "source": "james-talks",
+              "quote": "the same thing recurring on different days, in different contexts, read, recited on, referred to again and again, related to other things and reviewed, gets well wrought into the mental structure."
+            }
+          ]
+        },
+        {
+          "uid": "demomem00003",
+          "title": "Spacing",
+          "file": "lessons/3-spacing.md",
+          "objectives": [
+            "Explain the spacing effect",
+            "Describe how spaced review schedules work"
+          ],
+          "resources": ["Ebbinghaus, Memory (1885), ch. VIII", "James, Talks to Teachers (1899), ch. XII"],
+          "citations": [
+            {
+              "source": "ebbinghaus-repetition",
+              "quote": "a suitable distribution of them over a space of time is decidedly more advantageous than the massing of them at a single time."
+            },
+            {
+              "source": "james-talks",
+              "quote": "Cramming seeks to stamp things in by intense application immediately before the ordeal. But a thing thus learned can form but few associations."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "test": {
+    "title": "How Memory Works: quick check",
+    "topic": "How Memory Works",
+    "bloom_level": "understand",
+    "items": [
+      {
+        "question": "According to Ebbinghaus's results, when does most forgetting happen?",
+        "choices": [
+          "In the first hours after learning",
+          "Evenly over the following month",
+          "Only after about a week",
+          "Mostly during sleep the next night"
+        ],
+        "answer_index": 0,
+        "explanation": "Forgetting is steep at first and then slows: about half was lost within an hour, but a fifth was still there after a month.",
+        "objective": "Describe the shape of the forgetting curve"
+      },
+      {
+        "question": "In the method of savings, what shows that a memory still exists?",
+        "choices": [
+          "You can recite the list straight away",
+          "Relearning the list takes less time than learning it did",
+          "You recognise the list when you see it",
+          "You can write the list down backwards"
+        ],
+        "answer_index": 1,
+        "explanation": "Ebbinghaus measured the time saved when relearning. Even with no recall at all, a saving means something was kept.",
+        "objective": "Explain how the method of savings measures memory"
+      },
+      {
+        "question": "Which way of using ten minutes of study helps you remember more next week?",
+        "choices": [
+          "Re-reading your notes carefully",
+          "Highlighting the key sentences",
+          "Closing the notes and writing down what you remember, then checking",
+          "Copying the notes out neatly"
+        ],
+        "answer_index": 2,
+        "explanation": "Retrieval practice: pulling an idea out of memory strengthens it more than putting it in again. Checking straight afterwards corrects mistakes.",
+        "objective": "Apply retrieval practice to your own study"
+      },
+      {
+        "question": "What did William James mean by 'active' rather than 'passive' repetition?",
+        "choices": [
+          "Studying while walking",
+          "Recollecting by an effort from within instead of looking at the book again",
+          "Reading aloud instead of silently",
+          "Studying with a partner"
+        ],
+        "answer_index": 1,
+        "explanation": "James advised that when you almost know something, it pays better to recall it yourself than to look it up again.",
+        "objective": "Explain why recalling beats re-reading"
+      },
+      {
+        "question": "You have one hour to study a topic for an exam a month away. What does the spacing effect suggest?",
+        "choices": [
+          "Study for the whole hour the night before the exam",
+          "Study for the whole hour today",
+          "Split the hour into shorter sessions spread over days, with growing gaps",
+          "It makes no difference how the hour is used"
+        ],
+        "answer_index": 2,
+        "explanation": "Ebbinghaus found that repetitions spread over several days did more than many more repetitions massed in one sitting.",
+        "objective": "Explain the spacing effect"
+      }
+    ]
+  },
+  "review_objectives": [
+    "Describe the shape of the forgetting curve",
+    "Explain why recalling beats re-reading",
+    "Explain the spacing effect"
+  ]
+}

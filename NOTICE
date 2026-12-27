@@ -1,0 +1,20 @@
+PATH (Personalized Adaptive Training Hub; repository name "AIVU")
+Copyright (C) 2026 Nick Antonizick and PATH contributors
+
+This program is free software: you can redistribute it and/or modify it under
+the terms of the GNU Affero General Public License as published by the Free
+Software Foundation, either version 3 of the License, or (at your option) any
+later version. See the LICENSE file.
+
+This program is distributed in the hope that it will be useful, but WITHOUT
+ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS
+FOR A PARTICULAR PURPOSE. See the GNU Affero General Public License for more
+details.
+
+Network use (AGPL section 13): if you modify PATH and let other people interact
+with your modified version over a network, you must offer those users the
+Corresponding Source of your modified version. Running an unmodified copy for
+yourself or for other people requires nothing beyond keeping this notice and
+the LICENSE file.
+
+Third-party components keep their own licences; see THIRD_PARTY_NOTICES.md.

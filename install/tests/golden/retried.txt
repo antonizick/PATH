@@ -1,0 +1,92 @@
+# install.sh transcript: retried
+# Recorded with the mocked step library (install/tests/mock-steps.sh):
+# every question and message is real; steps only say "(mock)" what they will do.
+
+$ bash install.sh --exposure=domain:path.example.com --ai=local --admin-email=sam@example.com --admin-password-file=~/admin-password.txt --narration=piper --with-demo
+
+══ PATH installer ══
+
+This machine: Ubuntu 24.04.1 LTS, 8 CPU cores, 15 GB memory, 40 GB free disk
+              NVIDIA GPU with 24 GB of video memory
+✓ path.example.com points to this machine (203.0.113.10).
+How will people reach this PATH? → A domain name: path.example.com (from --exposure)
+How should PATH think? → Local models (24 GB+ GPU) (from --ai)
+Admin email → sam@example.com (from --admin-email)
+Admin password → read from ~/admin-password.txt
+Narration voice → Piper (from --narration)
+Demo course → yes (from --with-demo)
+
+Your answers
+  Reach PATH:    A domain name: path.example.com
+  AI:            Local models (24 GB+ GPU)
+  Admin:         sam@example.com
+  Narration:     Piper
+  Demo course:   yes
+  Install type:  server-domain, in ~/aivu
+
+What happens next
+  1. Install system packages and PATH's dependencies  * changes system settings
+  2. Set up the AI provider  * changes system settings
+  3. Set up the narration voice
+  4. Start PATH and make it start at boot  * changes system settings
+  5. Serve PATH over HTTPS and close the firewall  * changes system settings
+  6. Create the admin account
+  7. Load the demo course
+  8. Check that everything works, end to end
+
+  * These steps install packages or change system-wide settings, so they may
+    ask for your sudo password. Everything else stays inside ~/aivu.
+Start the install? [Y/n]: y
+
+▸ Install system packages and PATH's dependencies
+  (mock) Docker, ffmpeg, Node 22, uv and Python 3.12 present; app packages and the Piper voice installed
+✓ Install system packages and PATH's dependencies
+
+▸ Set up the AI provider
+  (mock) provider set up as answered (local: models pulled for the detected tier; hosted: key checked with a real request)
+✓ Set up the AI provider
+
+▸ Set up the narration voice
+  (mock) voice set up as answered and a two-second sample synthesised
+✓ Set up the narration voice
+
+▸ Start PATH and make it start at boot
+  (mock) .env written (0600), database started, frontend built, PATH set to start at boot
+✓ Start PATH and make it start at boot
+
+▸ Serve PATH over HTTPS and close the firewall
+✗ Serve PATH over HTTPS and close the firewall failed: port 443 is already in use by nginx (pid 812)
+  Why:  Another program is already using a port PATH needs.
+  Fix:  Stop the program named above, or choose other ports with `bash install.sh --port-base=N` (for example 8210).
+[r]etry, [s]kip this step, or [a]bort? [r]: r
+
+▸ Serve PATH over HTTPS and close the firewall
+  (mock) Caddy serving HTTPS on 443, firewall allowing only 22, 80 and 443
+✓ Serve PATH over HTTPS and close the firewall
+
+▸ Create the admin account
+  (mock) administrator account created; registration stays closed
+✓ Create the admin account
+
+▸ Load the demo course
+  (mock) demo course and its narrated slide deck loaded
+✓ Load the demo course
+
+▸ Check that everything works, end to end
+  (mock) verification suite passed
+✓ Check that everything works, end to end
+
+══ PATH is installed ══
+
+  Open:          https://path.example.com
+  Sign in:       sam@example.com with the password you chose
+  AI:            Local models (24 GB+ GPU), free; runs on this machine
+  Narration:     Piper
+  Demo course:   yes
+  Disk used:     3 GB
+
+Commands worth knowing:
+  ./manage.sh                                 start, stop, restart, health check, logs
+  ./manage.sh user reset-password EMAIL       if the admin password is lost
+  bash install.sh --reconfigure               change your answers later
+[exit 0]

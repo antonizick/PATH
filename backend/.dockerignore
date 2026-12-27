@@ -1,0 +1,14 @@
+.venv
+__pycache__
+*.pyc
+.env
+.env.*
+voices
+models
+media
+uploads
+lancedb
+fixtures
+test_*.py
+.pytest_cache
+.ruff_cache

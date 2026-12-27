@@ -1,0 +1,22 @@
+══ stranger: jammy d (2026-12-27 01:41 CST) ══
+VM aivu-test-stranger-jammy-d at 10.77.0.28
+  user sam, home /home/sam mode 750 (distribution default)
+  server.sh:
+      sudo apt update && sudo apt install -y git
+      sudo mkdir -p /opt/aivu && sudo chown "$USER": /opt/aivu
+      git clone https://github.com/antonizick/aivu.git /opt/aivu
+      cd /opt/aivu
+      bash install.sh
+  server: exit 0 (396 s)
+  ok    d: exit 0
+  ok    d: no move offered
+  ok    d: under LC_ALL=C the installer still writes UTF-8 ✓ (e2 9c 93), no TTY
+  ok    d: …and with a TTY
+  ok    PATH lives in /opt/aivu and its units run from there
+  ok    PATH answers at https://10.77.0.28
+  ok    sign-in with the installer's answers works
+  ok    ./manage.sh health: 0 failed
+  ok    verify.sh --remote from this host
+  ok    no password in any log
+  warnings and failures seen (review against the docs): 1 distinct
+══ jammy-d: PASS ══

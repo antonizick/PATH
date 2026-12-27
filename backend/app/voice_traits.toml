@@ -1,0 +1,110 @@
+# Voice traits for the premium-voice filters (Phase 16b, ADR-0041).
+# Data, not code: edit freely. Read by app/voice_traits.py.
+#
+# Two layers. Pattern rules in voice_traits.py read what a vendor encodes in its own
+# voice ids (Kokoro `bf_`, Microsoft `en-GB-`, Deepgram `-en`, MiniMax `English_...Man`).
+# The curated tables below hold vendor-PUBLISHED labels for voices whose ids say nothing.
+# Rules: every table cites where it came from and when it was read; a voice no source
+# labels stays `unspecified` / "Not labelled". NEVER guess a gender from a first name.
+version = 1
+
+[[table]]
+models = ["elevenlabs/"]
+source = "ElevenLabs premade-voice labels from GET https://api.elevenlabs.io/v1/voices (public, no key), read 2026-12-23. ElevenLabs states that its default voices expire on 2026-12-31 (docs/capabilities/voices); re-check then."
+[table.voices]
+george = { gender = "male", accent = "British", language = "en" }
+sarah = { gender = "female", accent = "American", language = "en" }
+adam = { gender = "male", accent = "American", language = "en" }
+alice = { gender = "female", accent = "British", language = "en" }
+bella = { gender = "female", accent = "American", language = "en" }
+bill = { gender = "male", accent = "American", language = "en" }
+brian = { gender = "male", accent = "American", language = "en" }
+callum = { gender = "male", accent = "American", language = "en" }
+charlie = { gender = "male", accent = "Australian", language = "en" }
+chris = { gender = "male", accent = "American", language = "en" }
+daniel = { gender = "male", accent = "British", language = "en" }
+eric = { gender = "male", accent = "American", language = "en" }
+harry = { gender = "male", accent = "American", language = "en" }
+jessica = { gender = "female", accent = "American", language = "en" }
+laura = { gender = "female", accent = "American", language = "en" }
+liam = { gender = "male", accent = "American", language = "en" }
+lily = { gender = "female", accent = "British", language = "en" }
+matilda = { gender = "female", accent = "American", language = "en" }
+river = { gender = "unspecified", accent = "American", language = "en" }
+roger = { gender = "male", accent = "American", language = "en" }
+will = { gender = "male", accent = "American", language = "en" }
+
+[[table]]
+models = ["deepgram/aura-2"]
+source = "Deepgram TTS models page https://developers.deepgram.com/docs/tts-models, read 2026-12-23 (Expressed Gender and Accent columns)."
+[table.voices]
+# feminine, American unless noted
+andromeda = { gender = "female", accent = "American", language = "en" }
+asteria = { gender = "female", accent = "American", language = "en" }
+athena = { gender = "female", accent = "American", language = "en" }
+aurora = { gender = "female", accent = "American", language = "en" }
+callista = { gender = "female", accent = "American", language = "en" }
+cora = { gender = "female", accent = "American", language = "en" }
+cordelia = { gender = "female", accent = "American", language = "en" }
+delia = { gender = "female", accent = "American", language = "en" }
+electra = { gender = "female", accent = "American", language = "en" }
+harmonia = { gender = "female", accent = "American", language = "en" }
+helena = { gender = "female", accent = "American", language = "en" }
+hera = { gender = "female", accent = "American", language = "en" }
+iris = { gender = "female", accent = "American", language = "en" }
+janus = { gender = "female", accent = "American", language = "en" }
+juno = { gender = "female", accent = "American", language = "en" }
+luna = { gender = "female", accent = "American", language = "en" }
+minerva = { gender = "female", accent = "American", language = "en" }
+ophelia = { gender = "female", accent = "American", language = "en" }
+phoebe = { gender = "female", accent = "American", language = "en" }
+selene = { gender = "female", accent = "American", language = "en" }
+thalia = { gender = "female", accent = "American", language = "en" }
+vesta = { gender = "female", accent = "American", language = "en" }
+amalthea = { gender = "female", accent = "Filipino", language = "en" }
+pandora = { gender = "female", accent = "British", language = "en" }
+theia = { gender = "female", accent = "Australian", language = "en" }
+# masculine
+apollo = { gender = "male", accent = "American", language = "en" }
+arcas = { gender = "male", accent = "American", language = "en" }
+aries = { gender = "male", accent = "American", language = "en" }
+atlas = { gender = "male", accent = "American", language = "en" }
+hermes = { gender = "male", accent = "American", language = "en" }
+jupiter = { gender = "male", accent = "American", language = "en" }
+mars = { gender = "male", accent = "American", language = "en" }
+neptune = { gender = "male", accent = "American", language = "en" }
+odysseus = { gender = "male", accent = "American", language = "en" }
+orion = { gender = "male", accent = "American", language = "en" }
+orpheus = { gender = "male", accent = "American", language = "en" }
+pluto = { gender = "male", accent = "American", language = "en" }
+saturn = { gender = "male", accent = "American", language = "en" }
+zeus = { gender = "male", accent = "American", language = "en" }
+draco = { gender = "male", accent = "British", language = "en" }
+hyperion = { gender = "male", accent = "Australian", language = "en" }
+
+[[table]]
+models = ["microsoft/mai-voice"]
+source = "Microsoft Learn, Speech language support page https://learn.microsoft.com/en-us/azure/ai-services/speech-service/language-support (updated 2026-12-17), read 2026-12-23. Voices Microsoft lists as Neutral, or that were not confirmed verbatim (en-US-Olivia, en-US-Sage), stay unspecified."
+[table.voices]
+"en-US-Harper" = { gender = "female", accent = "American", language = "en-US" }
+"en-US-Grant" = { gender = "male", accent = "American", language = "en-US" }
+"en-US-Ethan" = { gender = "male", accent = "American", language = "en-US" }
+"en-US-Iris" = { gender = "female", accent = "American", language = "en-US" }
+"en-US-Jasper" = { gender = "male", accent = "American", language = "en-US" }
+"en-AU-Isla" = { gender = "female", accent = "Australian", language = "en-AU" }
+"en-IN-Dhruv" = { gender = "male", accent = "Indian", language = "en-IN" }
+"en-IN-Priya" = { gender = "female", accent = "Indian", language = "en-IN" }
+
+[[table]]
+models = ["qwen/qwen3-tts"]
+source = "Qwen3-TTS README speaker table https://github.com/QwenLM/Qwen3-TTS (voice description and native language), read 2026-12-23."
+[table.voices]
+vivian = { gender = "female", accent = "", language = "zh" }
+serena = { gender = "female", accent = "", language = "zh" }
+uncle_fu = { gender = "male", accent = "", language = "zh" }
+dylan = { gender = "male", accent = "Beijing", language = "zh" }
+eric = { gender = "male", accent = "Sichuan", language = "zh" }
+ryan = { gender = "male", accent = "", language = "en" }
+aiden = { gender = "male", accent = "American", language = "en" }
+ono_anna = { gender = "female", accent = "", language = "ja" }
+sohee = { gender = "female", accent = "", language = "ko" }

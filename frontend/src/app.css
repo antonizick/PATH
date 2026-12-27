@@ -1,0 +1,239 @@
+/* ── PATH dark-academic theme ────────────────────────────────────────────────
+   Palette from planning.md: near-black #0A0A0A, silver #C0C0C0, navy glow
+   #00BFFF — the glow used sparingly/low-opacity to keep things muted & subtle
+   per Nick's UI preference. */
+
+:root {
+  --bg: #0a0a0a;
+  --bg-raised: #131316;
+  --bg-card: #17171b;
+  --bg-alt: #1f1f25;
+  --border: #26262c;
+  --border-strong: #6b6b75; /* 3:1 against every surface: WCAG 1.4.11 for input and button edges */
+  --text: #c0c0c0;
+  --text-dim: #8a8a92;
+  --text-bright: #e6e6ea;
+  --accent: #00bfff;
+  --accent-dim: #2a6e85;
+  --accent-glow: rgba(0, 191, 255, 0.14);
+  --danger: #e5635f;
+  --error: #e5635f;
+  --success: #4f9d69;
+  --info: #5bc0de;
+  --warning: #f0ad4e;
+  --error-bg: rgba(217, 83, 79, 0.1);
+  --success-bg: rgba(79, 157, 105, 0.1);
+  --info-bg: rgba(91, 192, 222, 0.1);
+  --warning-bg: rgba(240, 173, 78, 0.1);
+  --on-accent: #e6e6ea;
+  --btn-primary-bg: linear-gradient(180deg, #14333d, #0e2630);
+  --btn-accent-bg: linear-gradient(180deg, #1a3a28, #122a1c);
+  --msg-user-bg: #142c34;
+  --overlay: rgba(0, 0, 0, 0.6);
+  --shadow: rgba(0, 0, 0, 0.3);
+  --tint: rgba(0, 191, 255, 0.08);
+  --danger-tint: rgba(255, 77, 77, 0.1);
+  --warning-tint: rgba(255, 170, 51, 0.1);
+  --chart-grid: rgba(192, 192, 192, 0.12);
+  --chart-tick: #9a9aa4;
+  --chart-docs: #a78bfa;
+  --chart-free: rgba(192, 192, 192, 0.2);
+  --focus-ring: #4dd2ff;
+  --radius: 10px;
+  --serif: Georgia, 'Times New Roman', serif;
+  --sans: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --mono: 'JetBrains Mono', ui-monospace, 'Cascadia Code', monospace;
+  color-scheme: dark;
+}
+
+/* Light theme (Phase 13, ADR-0033). Every pair below is WCAG 2.2 AA (4.5:1 for text,
+   3:1 for UI borders and focus); frontend/tests/a11y/contrast.test.mjs checks them. */
+html[data-theme='light'] {
+  --bg: #f6f6f9;
+  --bg-raised: #ffffff;
+  --bg-card: #ffffff;
+  --bg-alt: #ececf1;
+  --border: #d3d3dc;
+  --border-strong: #8a8a96;
+  --text: #2b2b33;
+  --text-dim: #52525e;
+  --text-bright: #121217;
+  --accent: #00638a;
+  --accent-dim: #00638a;
+  --accent-glow: rgba(0, 99, 138, 0.16);
+  --danger: #b3261e;
+  --error: #b3261e;
+  --success: #1d6f3a;
+  --info: #0b5f80;
+  --warning: #8a5300;
+  --error-bg: rgba(179, 38, 30, 0.08);
+  --success-bg: rgba(29, 111, 58, 0.08);
+  --info-bg: rgba(11, 95, 128, 0.08);
+  --warning-bg: rgba(138, 83, 0, 0.1);
+  --on-accent: #ffffff;
+  --btn-primary-bg: #00638a;
+  --btn-accent-bg: #1d6f3a;
+  --msg-user-bg: #dff1f8;
+  --overlay: rgba(20, 20, 30, 0.5);
+  --shadow: rgba(20, 20, 30, 0.18);
+  --tint: rgba(0, 99, 138, 0.08);
+  --danger-tint: rgba(179, 38, 30, 0.08);
+  --warning-tint: rgba(138, 83, 0, 0.1);
+  --chart-grid: rgba(40, 40, 60, 0.14);
+  --chart-tick: #52525e;
+  --chart-docs: #6d4ed8;
+  --chart-free: rgba(40, 40, 60, 0.16);
+  --focus-ring: #00507a;
+  color-scheme: light;
+}
+
+/* Visibility Boost: larger type, maximum contrast, no motion. Layered on either theme. */
+html[data-boost='on'] { font-size: 18px; }
+html[data-boost='on'][data-theme='dark'] {
+  --bg: #000000;
+  --bg-raised: #0b0b0d;
+  --bg-card: #0b0b0d;
+  --border: #6a6a74;
+  --border-strong: #a8a8b2;
+  --text: #f2f2f5;
+  --text-dim: #d0d0d8;
+  --text-bright: #ffffff;
+  --accent: #5fd8ff;
+  --accent-dim: #5fd8ff;
+  --chart-tick: #d0d0d8;
+}
+html[data-boost='on'][data-theme='light'] {
+  --bg: #ffffff;
+  --bg-raised: #ffffff;
+  --bg-card: #ffffff;
+  --border: #5c5c66;
+  --border-strong: #2b2b33;
+  --text: #000000;
+  --text-dim: #2b2b33;
+  --text-bright: #000000;
+  --accent: #004a69;
+  --accent-dim: #004a69;
+  --chart-tick: #2b2b33;
+}
+html[data-boost='on'] a:not(.navlink):not(.btn) { text-decoration: underline; }
+html[data-boost='on'] *, html[data-boost='on'] *::before, html[data-boost='on'] *::after {
+  animation-duration: 0.001ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.001ms !important;
+  scroll-behavior: auto !important;
+}
+html[data-boost='on'] :focus-visible { outline-width: 4px; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+:focus-visible { outline: 3px solid var(--focus-ring); outline-offset: 2px; }
+.sr-only {
+  position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0;
+  overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+}
+.skip-link {
+  position: absolute; left: 0.5rem; top: -4rem; z-index: 1000;
+  background: var(--bg-raised); color: var(--text-bright);
+  border: 2px solid var(--accent); border-radius: 8px; padding: 0.5rem 0.9rem;
+}
+.skip-link:focus { top: 0.5rem; }
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--sans);
+  font-size: 15px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3 { font-family: var(--serif); color: var(--text-bright); font-weight: 600; letter-spacing: 0.2px; }
+h1 { font-size: 1.7rem; }
+h2 { font-size: 1.3rem; }
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+/* A link inside running text must not rely on colour alone (WCAG 1.4.1). */
+p a, li a, td a, label a, .notice a, [role='status'] a, [role='alert'] a { text-decoration: underline; text-underline-offset: 2px; }
+
+.card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.25rem 1.4rem;
+}
+
+.btn {
+  font: inherit;
+  font-weight: 500;
+  padding: 0.55rem 1.05rem;
+  border-radius: 8px;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-raised);
+  color: var(--text-bright);
+  cursor: pointer;
+  transition: border-color 0.15s, box-shadow 0.15s, background 0.15s;
+}
+.btn:hover { border-color: var(--accent-dim); }
+.btn:disabled { opacity: 0.5; cursor: not-allowed; }
+.btn-primary {
+  border-color: var(--accent-dim);
+  background: var(--btn-primary-bg);
+  color: var(--on-accent);
+}
+.btn-primary:hover { box-shadow: 0 0 0 1px var(--accent-dim), 0 0 18px var(--accent-glow); }
+.btn-accent {
+  border-color: var(--success);
+  background: var(--btn-accent-bg);
+  color: var(--on-accent);
+}
+.btn-accent:hover { box-shadow: 0 0 0 1px var(--success), 0 0 18px var(--success-bg); }
+
+.input, textarea, select {
+  font: inherit;
+  width: 100%;
+  padding: 0.6rem 0.75rem;
+  background: var(--bg);
+  border: 1px solid var(--border-strong);
+  border-radius: 8px;
+  color: var(--text-bright);
+  outline: none;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+.input:focus, textarea:focus, select:focus {
+  border-color: var(--accent-dim);
+  box-shadow: 0 0 0 1px var(--accent-dim), 0 0 14px var(--accent-glow);
+}
+label { display: block; font-size: 0.82rem; color: var(--text-dim); margin-bottom: 0.3rem; }
+
+.muted { color: var(--text-dim); }
+.label-text { display: block; font-size: 0.82rem; color: var(--text-dim); margin-bottom: 0.3rem; }
+.pill {
+  display: inline-block;
+  font-size: 0.72rem;
+  padding: 0.15rem 0.5rem;
+  border: 1px solid var(--border-strong);
+  border-radius: 999px;
+  color: var(--text-dim);
+}
+.error { color: var(--danger); }
+
+/* Chat bubbles shared by Professor / Designer / Onboarding */
+.chat { display: flex; flex-direction: column; gap: 0.7rem; }
+.msg { max-width: 80%; padding: 0.7rem 0.95rem; border-radius: 12px; white-space: pre-wrap; }
+.msg.user { align-self: flex-end; background: var(--msg-user-bg); border: 1px solid var(--accent-dim); }
+.msg.assistant { align-self: flex-start; background: var(--bg-raised); border: 1px solid var(--border); }
+
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 6px; }
+::-webkit-scrollbar-track { background: transparent; }

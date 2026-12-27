@@ -1,0 +1,24 @@
+══ stranger: noble e (2026-12-27 01:59 CST) ══
+VM aivu-test-stranger-noble-e at 10.77.0.72
+  user sam, home /home/sam mode 750 (distribution default)
+  local.sh:
+      git clone https://github.com/antonizick/aivu.git
+      cd aivu
+      bash install.sh
+  local: exit 0 (313 s)
+  ok    e: the local install ends with exit 0
+  exposure.sh:
+      cd ~/aivu
+      ./manage.sh exposure
+  exposure: exit 0 (143 s)
+  ok    e: manage.sh exposure → IP ends with exit 0
+  ok    e: it offered the move
+  ok    e: the old user unit is off
+  ok    PATH lives in /opt/aivu and its units run from there
+  ok    PATH answers at https://10.77.0.72
+  ok    sign-in with the installer's answers works
+  ok    ./manage.sh health: 0 failed
+  ok    verify.sh --remote from this host
+  ok    no password in any log
+  warnings and failures seen (review against the docs): 0 distinct
+══ noble-e: PASS ══

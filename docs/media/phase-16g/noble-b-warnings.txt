@@ -1,0 +1,1 @@
+      1 ✗ Stopped before installing anything: --yes never moves PATH on its own.

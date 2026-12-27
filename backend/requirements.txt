@@ -1,0 +1,55 @@
+# PATH backend — Phase 0 MVP
+fastapi==0.115.6
+uvicorn[standard]==0.34.0
+sqlmodel==0.0.22
+psycopg2-binary==2.9.10
+# Schema migrations (Phase 03, ADR-0020): Alembic owns the schema
+alembic==1.20.1
+pydantic-settings==2.7.1
+python-jose[cryptography]==3.3.0
+passlib[bcrypt]==1.7.4
+bcrypt==4.2.1
+httpx==0.28.1
+python-multipart==0.0.20
+email-validator==2.2.0
+pyotp==2.9.0
+qrcode[pil]==8.0
+# Phase 0: source ingestion — text extraction
+pypdf==6.13.3
+python-docx==1.2.0
+python-pptx==1.0.2
+openpyxl==3.1.5
+trafilatura==2.1.0
+# Phase 1: vector layer — chunking + embedding + retrieval
+lancedb==0.33.0
+# Phase 4: internet research — keyless web search (fetch via httpx, extract via trafilatura)
+ddgs==9.14.4
+# Export: PDF generation
+fpdf2==2.8.7
+# Bedrock provider — hosted model lane via boto3 Converse API (Phase A)
+boto3==1.35.99
+# In-process CPU embeddings for hosted-only installs (ADR-0009, Phase 04): Apache-2.0,
+# ONNX Runtime (already locked via piper-tts). Models download on first use.
+fastembed==0.10.0
+
+# Narration (docs/history/LESSON_MEDIA_PLAN Phase 7). Bundled so PATH has no host TTS
+# dependency: CPU-only, runs on any platform. Voices are fetched by ./setup.
+piper-tts==1.9.2
+
+# Deck imagery (docs/history/LESSON_MEDIA_PLAN Phase 9). Pillow decodes, resizes and tints
+# retrieved images. Declared EXPLICITLY: it previously arrived only as a
+# transitive extra of `qrcode[pil]`, so an unrelated change to that package's
+# extras would have removed a library the deck builder depends on directly.
+Pillow==12.2.0
+
+# Video export (docs/history/LESSON_MEDIA_PLAN Phase 5). Screenshots each deck slide via
+# Chromium; ffmpeg (already required by tts.py) muxes frames + narration into
+# an mp4. Run `backend/.venv/bin/playwright install chromium` once after
+# installing. PLAYWRIGHT_BROWSERS_PATH=0 (set in .env) keeps its browser
+# build inside this venv instead of the machine-wide ~/.cache/ms-playwright —
+# a version pinned here can otherwise be silently pruned by some other
+# project's own `playwright install` sharing that cache (happened 2026-09-01).
+playwright==1.49.0
+
+# Anki .apkg export (Phase 14). MIT; pulls cached-property, chevron, frozendict (LGPL-3.0), pyyaml.
+genanki==0.13.1

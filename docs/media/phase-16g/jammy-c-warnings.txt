@@ -1,0 +1,2 @@
+      1 ✗ Start PATH and make it start at boot failed: the service user aivu cannot read /home/sam/aivu (a folder inside a home directory?); install PATH in /opt/aivu
+      1 ▲ [WARNING] Cannot find base config file "./.svelte-kit/tsconfig.json" [tsconfig.json]

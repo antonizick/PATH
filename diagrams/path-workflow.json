@@ -1,0 +1,37 @@
+{
+  "name": "PATH Workflow",
+  "layers": [
+    { "name": "Sources", "color": "#38bdf8" },
+    { "name": "Curriculum Build", "color": "#4ade80" },
+    { "name": "Learn & Test", "color": "#fbbf24" },
+    { "name": "User", "color": "#c084fc" }
+  ],
+  "nodes": [
+    { "id": "internet", "label": "Internet", "kind": "icon", "icon": "globe", "color": "#0f2740", "layer": 0 },
+    { "id": "uploaded_docs", "label": "Uploaded Docs", "kind": "icon", "icon": "upload", "color": "#0f2740", "layer": 0 },
+    { "id": "sources_library", "label": "Sources Library", "kind": "icon", "icon": "database", "color": "#0f2740", "layer": 0 },
+    { "id": "curriculum_ai", "label": "Curriculum AI", "kind": "icon", "icon": "bot", "color": "#0f2740", "layer": 1 },
+    { "id": "curriculum", "label": "Custom Curriculum", "kind": "icon", "icon": "file", "color": "#0f2740", "layer": 1 },
+    { "id": "lesson_plan", "label": "Lesson Plan", "kind": "icon", "icon": "package", "color": "#0f2740", "layer": 1 },
+    { "id": "professor_ai", "label": "Professor AI", "kind": "icon", "icon": "neural", "color": "#0f2740", "layer": 2 },
+    { "id": "testing", "label": "Testing / Assessment", "kind": "icon", "icon": "gauge", "color": "#0f2740", "layer": 2 },
+    { "id": "user", "label": "User", "kind": "icon", "icon": "user", "color": "#0f2740", "layer": 3 }
+  ],
+  "edges": [
+    { "from": "internet", "to": "sources_library", "label": "", "directed": true },
+    { "from": "uploaded_docs", "to": "sources_library", "label": "", "directed": true },
+    { "from": "user", "to": "curriculum_ai", "label": "co-designs", "directed": true },
+    { "from": "curriculum_ai", "to": "user", "label": "", "directed": true },
+    { "from": "sources_library", "to": "curriculum_ai", "label": "", "directed": true },
+    { "from": "curriculum_ai", "to": "curriculum", "label": "", "directed": true },
+    { "from": "curriculum", "to": "lesson_plan", "label": "", "directed": true },
+    { "from": "lesson_plan", "to": "professor_ai", "label": "", "directed": true },
+    { "from": "user", "to": "professor_ai", "label": "learns with", "directed": true },
+    { "from": "professor_ai", "to": "user", "label": "", "directed": true },
+    { "from": "sources_library", "to": "professor_ai", "label": "", "directed": true },
+    { "from": "curriculum", "to": "testing", "label": "", "directed": true },
+    { "from": "lesson_plan", "to": "testing", "label": "", "directed": true },
+    { "from": "sources_library", "to": "testing", "label": "", "directed": true },
+    { "from": "testing", "to": "user", "label": "", "directed": true }
+  ]
+}

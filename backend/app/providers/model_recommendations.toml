@@ -1,0 +1,280 @@
+# Model recommendations, lane rules and the Bedrock price table (ADR-0015).
+# Data, not code: edit freely. Read by app/providers/recommendations.py.
+#
+# picks: MEASURED on PATH's own tasks with scripts/model_eval.py (Professor
+#   Socratic turn, lesson write, MCQ JSON, essay grading with planted errors),
+#   never chosen from price alone. Best value is pre-selected in the picker and
+#   used when a lane has no model chosen. A pick the provider no longer lists is
+#   dropped. Bedrock picks match without the us./eu./global. profile prefix.
+#   `provisional = true` marks a pick carried from MeetingMaster3's measured
+#   notes eval (its ADR-0042, 2026-10-15) until PATH's own eval runs with a key
+#   (owner question 8). Re-measure before each release.
+# unsuitable: model-id prefixes measured as unable to do PATH's work; the
+#   picker hides them under "Show all" with the reason.
+# lanes: what "capable" means per lane (context needed for the lane's largest
+#   call; JSON mode because tests and grading parse JSON on both text lanes).
+# usage: typical token counts behind the per-lane cost estimate.
+version = 1
+
+[lanes.professor]
+# A lesson prompt is ~10k tokens (10 chunks of ~800 + instructions) plus a
+# ~3k answer; curriculum synthesis from sources is larger. 32k leaves room.
+min_context = 32000
+needs_json = true
+
+[lanes.fast]
+# Curriculum design chat + JSON finalize and test generation stay under ~8k.
+min_context = 16000
+needs_json = true
+
+[lanes.embed]
+
+[[usage.professor]]
+label = "per Professor chat turn"
+tokens_in = 6000
+tokens_out = 400
+
+[[usage.professor]]
+label = "per lesson written"
+tokens_in = 10000
+tokens_out = 2500
+
+[[usage.fast]]
+label = "per 10-question test"
+tokens_in = 400
+tokens_out = 1800
+
+[[usage.embed]]
+label = "per 100-page document"
+tokens_in = 50000
+tokens_out = 0
+
+# ── picks ─────────────────────────────────────────────────────────────────
+[[picks.openrouter.professor]]
+badge = "best-value"
+model = "anthropic/claude-haiku-5.5"
+why = "Cheapest model that passed MeetingMaster3's 75-note eval (74/75)."
+measured = "2026-10-15"
+provisional = true
+
+[[picks.openrouter.professor]]
+badge = "best-quality"
+model = "anthropic/claude-sonnet-5.5"
+why = "Best-reading notes in MeetingMaster3's eval; about 20x Haiku's price."
+measured = "2026-10-15"
+provisional = true
+
+[[picks.openrouter.fast]]
+badge = "best-value"
+model = "anthropic/claude-haiku-5.5"
+why = "Cheapest model that passed MeetingMaster3's 75-note eval (74/75)."
+measured = "2026-10-15"
+provisional = true
+
+[[picks.openrouter.fast]]
+badge = "best-quality"
+model = "anthropic/claude-sonnet-5.5"
+why = "Best-reading notes in MeetingMaster3's eval; about 20x Haiku's price."
+measured = "2026-10-15"
+provisional = true
+
+[[picks.bedrock.professor]]
+badge = "best-value"
+model = "anthropic.claude-haiku-5-5"
+why = "Cheapest model that passed MeetingMaster3's 75-note eval (73/75)."
+measured = "2026-10-15"
+provisional = true
+
+[[picks.bedrock.professor]]
+badge = "best-quality"
+model = "anthropic.claude-sonnet-5-5"
+why = "Best-reading notes in MeetingMaster3's eval."
+measured = "2026-10-15"
+provisional = true
+
+[[picks.bedrock.fast]]
+badge = "best-value"
+model = "anthropic.claude-haiku-5-5"
+why = "Cheapest model that passed MeetingMaster3's 75-note eval (73/75)."
+measured = "2026-10-15"
+provisional = true
+
+[[picks.bedrock.fast]]
+badge = "best-quality"
+model = "anthropic.claude-sonnet-5-5"
+why = "Best-reading notes in MeetingMaster3's eval."
+measured = "2026-10-15"
+provisional = true
+
+# Embedding picks (Phase 16b, ADR-0041). Local ones are MEASURED with
+# scripts/embed_eval.py on two fixtures: "easy" (24 queries, ADR-0009) and "hard"
+# (112 queries against near-miss sibling passages), 2026-12-23, reference machine
+# (fastembed on the CPU, Ollama on the RTX 2070 Max-Q), one run each, so a gap of
+# one query in 112 (0.01) is noise. Hosted picks are PROVISIONAL: chosen from
+# published MTEB / RTEB figures (`source`, date read in `measured`) among the models
+# the provider lists with a price, until a key lets PATH measure them (owner
+# question 8). Best value stays the default; Best quality is offered, never forced.
+# `size_gb` lets the picker show "downloads on first use" / "ollama pull" for a pick
+# that is not on this machine yet.
+[[picks.fastembed.embed]]
+badge = "best-value"
+model = "BAAI/bge-small-en-v1.5"
+why = "The default: 67 MB, ~3 ms a query on the CPU, free. Recall@1 0.86 on the hard fixture (0.96 on the easy one)."
+measured = "2026-12-23"
+size_gb = 0.067
+
+[[picks.fastembed.embed]]
+badge = "best-quality"
+model = "BAAI/bge-base-en-v1.5"
+why = "Recall@1 0.95 on the hard fixture against 0.86 for the default (MRR 0.969 vs 0.919), 210 MB, ~12 ms a query. One query behind the 640 MB mxbai-embed-large-v1 (0.96) at a third of its size and a quarter of its time."
+measured = "2026-12-23"
+size_gb = 0.21
+
+[[picks.ollama.embed]]
+badge = "best-value"
+model = "nomic-embed-text:latest"
+why = "The long-standing PATH default: 274 MB, ~10 ms a query on the GPU, Recall@1 0.88 on the hard fixture (0.92 on the easy one)."
+measured = "2026-12-23"
+size_gb = 0.274
+
+[[picks.ollama.embed]]
+badge = "best-quality"
+model = "mxbai-embed-large:latest"
+why = "Recall@1 0.96 on the hard fixture against 0.88 for nomic-embed-text (MRR 0.981 vs 0.929), 669 MB, ~16 ms a query; 1024-dimension vectors. Measured against bge-m3, snowflake-arctic-embed2 and qwen3-embedding:0.6b, which scored 0.88-0.92."
+measured = "2026-12-23"
+size_gb = 0.669
+
+[[picks.openrouter.embed]]
+badge = "best-value"
+model = "qwen/qwen3-embedding-8b"
+why = "US$0.01 per 1M tokens and one of the highest English retrieval scores published (MTEB English retrieval 69.4, above gemini-embedding-001 at 64.4)."
+measured = "2026-11-20"
+source = "https://modelmenu.dev/benchmarks/mteb (prices and scores as of 2026-11-20); https://getaight.ai/blog/best-embedding-models/ (MTEB read 2026-11-05); read 2026-12-23"
+provisional = true
+
+[[picks.openrouter.embed]]
+badge = "best-quality"
+model = "mongodb/voyage-4-large"
+why = "Ranked first on RTEB, the retrieval-only benchmark, in the November 2026 snapshot; US$0.12 per 1M tokens, about 12x the Best value pick."
+measured = "2026-11-05"
+source = "https://getaight.ai/blog/best-embedding-models/ (RTEB rank 1, read from the leaderboard 2026-11-05); read 2026-12-23"
+provisional = true
+
+[[picks.openai.embed]]
+badge = "best-value"
+model = "text-embedding-3-small"
+why = "US$0.02 per 1M tokens, OpenAI's low-cost embedder and the usual first model to try for retrieval."
+measured = "2026-11-05"
+source = "https://getaight.ai/blog/best-embedding-models/ (read 2026-12-23)"
+provisional = true
+
+[[picks.openai.embed]]
+badge = "best-quality"
+model = "text-embedding-3-large"
+why = "OpenAI's strongest embedder (MTEB multilingual retrieval 59.32); US$0.13 per 1M tokens, 6x the Best value pick."
+measured = "2026-11-05"
+source = "https://getaight.ai/blog/best-embedding-models/ (read 2026-12-23)"
+provisional = true
+
+[[picks.bedrock.embed]]
+badge = "best-value"
+model = "amazon.titan-embed-text-v2:0"
+why = "US$0.02 per 1M tokens, Bedrock's own embedder and PATH's long-standing Bedrock default. No published retrieval comparison with Bedrock's Cohere embedders was found, so no Best quality is named."
+measured = "2026-12-23"
+source = "https://openrouter.ai/api/v1/embeddings/models lists amazon/titan-embed-text-v2 at US$0.02 per 1M tokens (read 2026-12-23); AWS list price to be re-checked"
+provisional = true
+
+# The line under the embed provider dropdown: the overall picks across providers,
+# named by (kind, model) so the text comes from the picks above.
+[overall.embed]
+best-value = { kind = "fastembed", model = "BAAI/bge-small-en-v1.5" }
+best-quality = { kind = "ollama", model = "mxbai-embed-large:latest" }
+
+# Local picks: measured on the reference machine (RTX 2070 Max-Q 8 GB) with
+# scripts/model_eval.py, through native Ollama and Ollama's /v1, 2-3 runs per
+# task. Planted-error essay grading is unreliable on every local model tried
+# (8b 2/4, 4b-instruct 2/4, 1.7b 0/2), which is why ADR-0016 recommends a
+# hosted Best value model below 24 GB. Larger tiers are not measured yet.
+[[picks.ollama.professor]]
+badge = "best-value"
+model = "qwen3:8b"
+why = "Largest model that fits 8 GB fully on the GPU (43 tok/s): Socratic turn 3/3, lesson 3/4, MCQ JSON 4/4, planted-error essay 2/4."
+measured = "2026-12-22"
+
+[[picks.ollama.fast]]
+badge = "best-value"
+model = "qwen3:4b-instruct"
+why = "73 tok/s on an 8 GB GPU, no reasoning overhead: MCQ JSON 3/4, lesson 3/4, Socratic turn 3/3. qwen3:1.7b is faster but missed the essay task 0/2."
+measured = "2026-12-22"
+
+# ── models measured as unsuitable ─────────────────────────────────────────
+[[unsuitable]]
+kinds = ["bedrock", "openrouter"]
+match = "deepseek.r1"
+reason = "Reasoning-only; most answers came back empty (MeetingMaster3 eval)."
+
+[[unsuitable]]
+kinds = ["openrouter"]
+match = "deepseek/deepseek-r1"
+reason = "Reasoning-only; most answers came back empty (MeetingMaster3 eval)."
+
+[[unsuitable]]
+kinds = ["bedrock"]
+match = "openai.gpt-oss"
+reason = "Reasoning-only on Bedrock; most answers came back empty (MeetingMaster3 eval)."
+
+[[unsuitable]]
+kinds = ["openrouter"]
+match = "qwen/qwen3-32b"
+reason = "Its provider ignores the reasoning switch, so answers came back empty (MeetingMaster3 eval)."
+
+# ── Bedrock on-demand prices (Bedrock's API reports none) ─────────────────
+# USD per 1M tokens, us-east-1, longest model-id prefix wins. Only rows that
+# were checked are listed; other families show no price rather than a guess.
+# Source: Anthropic list prices as recorded by MeetingMaster3 (bedrock_models.yaml).
+# To update: read https://aws.amazon.com/bedrock/pricing/, edit, set as_of.
+[bedrock_prices]
+as_of = "2026-10-15"
+
+[bedrock_prices.prices]
+"anthropic.claude-haiku-5-5" = { in = 0.10, out = 0.50 }
+"anthropic.claude-sonnet-5-5" = { in = 2.00, out = 10.00 }
+"anthropic.claude-opus-5-5" = { in = 4.00, out = 20.00 }
+# Embeddings: output is none, so only "in" matters (Phase 16b, same as_of caveat).
+"amazon.titan-embed-text-v2" = { in = 0.02, out = 0.0 }
+
+# ── premium narration voices (Phase 16b, ADR-0041) ─────────────────────────
+# PROVISIONAL, awaiting Nick's ear at the Phase 16b review gate: chosen from the
+# Artificial Analysis "Provider Voice Arena" Elo (blind-listener votes) read on
+# 2026-12-23 at https://artificialanalysis.ai/text-to-speech/leaderboard, restricted to
+# the zero-retention models OpenRouter offers PATH. `voices` are the shortlist shown as
+# "Recommended" (mixed genders and English accents where the vendor labels them).
+# Replace with PATH's own picks only by ear; no key is needed to listen elsewhere.
+[[picks.openrouter.speech]]
+badge = "best-value"
+model = "mistralai/voxtral-mini-tts-3-1"
+why = "Rank 4 of 113 on blind-listener Elo (1344), at US$0.013 per 1k characters, about US$0.13 a deck: more than 280 Elo points above Kokoro (1060, US$0.04 a deck) for three times its price."
+measured = "2026-12-23"
+source = "https://artificialanalysis.ai/text-to-speech/leaderboard (Elo 1344, rank 4; read 2026-12-23)"
+provisional = true
+voices = ["en_paul_neutral", "en_paul_confident", "gb_oliver_neutral", "gb_jane_neutral"]
+
+[[picks.openrouter.speech]]
+badge = "best-quality"
+model = "elevenlabs/eleven-v4-turbo"
+why = "Rank 2 of 113 (Elo 1347, level with Eleven v4 at 1345 within the board's margin) at half v4's price: US$0.04 per 1k characters, about US$0.40 a deck. The only higher-ranked model, Qwen-Audio-3.1-TTS-Plus, has no zero-retention route on OpenRouter."
+measured = "2026-12-23"
+source = "https://artificialanalysis.ai/text-to-speech/leaderboard (Eleven v4 Turbo Elo 1347, rank 2; read 2026-12-23)"
+provisional = true
+voices = ["alice", "george", "matilda", "daniel", "bella", "eric"]
+
+# Recommended voices for the direct ElevenLabs engine, by the first word of the voice
+# name (ElevenLabs' premade voices carry labelled gender and accent; its docs call
+# Alice an educator and George a storyteller).
+[[picks.elevenlabs.speech]]
+badge = "recommended"
+why = "Premade voices ElevenLabs labels for informative or narrative use, mixed gender, British and American."
+measured = "2026-12-23"
+source = "https://api.elevenlabs.io/v1/voices (use_case labels, read 2026-12-23)"
+provisional = true
+voices = ["alice", "george", "matilda", "daniel", "bella", "eric"]

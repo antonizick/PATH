@@ -1,0 +1,215 @@
+{
+ "models": {
+  "data": [
+   {
+    "id": "fish-audio/s3-pro:free",
+    "name": "Fish Audio: S3 Pro (free)",
+    "output_modalities": [
+     {
+      "type": "speech",
+      "supported_parameters": {
+       "voice": {
+        "type": "unknown"
+       },
+       "response_format": {
+        "type": "enum",
+        "values": [
+         "mp3",
+         "pcm"
+        ]
+       },
+       "speed": {
+        "type": "range",
+        "min": 0.5,
+        "max": 2
+       },
+       "instructions": {
+        "type": "unknown"
+       },
+       "timestamp_granularities": {
+        "type": "enum",
+        "values": [
+         "word"
+        ]
+       },
+       "stream_format": {
+        "type": "enum",
+        "values": [
+         "audio"
+        ]
+       }
+      }
+     }
+    ]
+   },
+   {
+    "id": "elevenlabs/eleven-flash-v2.5",
+    "name": "ElevenLabs: Eleven Flash v2.5",
+    "output_modalities": [
+     {
+      "type": "speech",
+      "supported_parameters": {
+       "voice": {
+        "type": "enum",
+        "values": [
+         "george",
+         "sarah",
+         "adam",
+         "alice",
+         "bella",
+         "bill"
+        ]
+       },
+       "response_format": {
+        "type": "enum",
+        "values": [
+         "mp3",
+         "pcm"
+        ]
+       },
+       "speed": {
+        "type": "range",
+        "min": 0.7,
+        "max": 1.2
+       },
+       "timestamp_granularities": {
+        "type": "enum",
+        "values": [
+         "word",
+         "character"
+        ]
+       },
+       "stream_format": {
+        "type": "enum",
+        "values": [
+         "audio",
+         "sse"
+        ]
+       }
+      }
+     }
+    ]
+   },
+   {
+    "id": "hexgrad/kokoro-82m",
+    "name": "hexgrad: Kokoro 82M",
+    "output_modalities": [
+     {
+      "type": "speech",
+      "supported_parameters": {
+       "voice": {
+        "type": "enum",
+        "values": [
+         "af_alloy",
+         "af_aoede",
+         "af_bella",
+         "af_heart",
+         "af_jessica",
+         "af_kore"
+        ]
+       },
+       "response_format": {
+        "type": "enum",
+        "values": [
+         "mp3",
+         "pcm"
+        ]
+       },
+       "speed": {
+        "type": "range",
+        "min": 0.25,
+        "max": 4
+       },
+       "timestamp_granularities": {
+        "type": "enum",
+        "values": [
+         "word"
+        ]
+       },
+       "stream_format": {
+        "type": "enum",
+        "values": [
+         "audio"
+        ]
+       }
+      }
+     }
+    ]
+   },
+   {
+    "id": "stepfun/stepaudio-3-tts",
+    "name": "StepFun: StepAudio 3 TTS",
+    "output_modalities": [
+     {
+      "type": "speech",
+      "supported_parameters": {
+       "voice": {
+        "type": "enum",
+        "values": [
+         "lively-girl",
+         "livelybreezy-female",
+         "elegantgentle-female",
+         "magnetic-voiced-male",
+         "vibrant-youth",
+         "soft-spoken-gentleman"
+        ]
+       },
+       "response_format": {
+        "type": "enum",
+        "values": [
+         "mp3",
+         "pcm"
+        ]
+       },
+       "speed": {
+        "type": "range",
+        "min": 0.5,
+        "max": 2
+       },
+       "stream_format": {
+        "type": "enum",
+        "values": [
+         "audio"
+        ]
+       }
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "zdr": {
+  "data": [
+   {
+    "model_id": "elevenlabs/eleven-flash-v2.5",
+    "pricing": {
+     "prompt": "0.00004",
+     "completion": "0",
+     "discount": 0
+    },
+    "provider_name": "ElevenLabs",
+    "tag": "elevenlabs"
+   },
+   {
+    "model_id": "hexgrad/kokoro-82m",
+    "pricing": {
+     "prompt": "0.000004",
+     "completion": "0",
+     "discount": 0
+    },
+    "provider_name": "Together",
+    "tag": "together"
+   },
+   {
+    "model_id": "hexgrad/kokoro-82m",
+    "pricing": {
+     "prompt": "0.00000099",
+     "completion": "0",
+     "discount": 0
+    },
+    "provider_name": "DeepInfra",
+    "tag": "deepinfra/us"
+   }
+  ]
+ }
+}

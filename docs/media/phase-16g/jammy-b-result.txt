@@ -1,0 +1,25 @@
+══ stranger: jammy b (2026-12-27 01:31 CST) ══
+VM aivu-test-stranger-jammy-b at 10.77.0.149
+  user sam, home /home/sam mode 750 (distribution default)
+  readme-yes.sh:
+      git clone https://github.com/antonizick/aivu.git
+      cd aivu
+      bash install.sh --yes --exposure=ip --ai=none --admin-email=sam@example.com --no-demo
+  readme-yes: exit 3 (0 s)
+  ok    b: --yes stops with exit 3
+  ok    b: nothing installed (no Docker, no /opt/aivu, no state)
+  printed: bash install.sh --yes --exposure=ip --ai=none --admin-email=sam@example.com --no-demo --move-to=/opt/aivu
+  ok    b: a command was printed
+  followed.sh:
+      cd ~/aivu
+      bash install.sh --yes --exposure=ip --ai=none --admin-email=sam@example.com --no-demo --move-to=/opt/aivu
+  followed: exit 0 (442 s)
+  ok    b: following it ends with exit 0
+  ok    PATH lives in /opt/aivu and its units run from there
+  ok    PATH answers at https://10.77.0.149
+  ok    sign-in with the installer's answers works
+  ok    ./manage.sh health: 0 failed
+  ok    verify.sh --remote from this host
+  ok    no password in any log
+  warnings and failures seen (review against the docs): 1 distinct
+══ jammy-b: PASS ══

@@ -1,0 +1,27 @@
+══ stranger: jammy c (2026-12-27 01:31 CST) ══
+VM aivu-test-stranger-jammy-c at 10.77.0.6
+  user sam, home /home/sam mode 750 (distribution default)
+  old.sh:
+      git clone https://github.com/antonizick/aivu.git
+      cd aivu
+      git reset -q --hard HEAD~1   # the installer from before Phase 16g
+      bash install.sh
+  old: exit 3 (353 s)
+  ok    c: the old installer fails in step 4 as Nick saw it
+  ok    c: …leaving data folders owned by aivu in ~/aivu (Nick's state)
+  fix.sh:
+      cd ~/aivu
+      git pull
+      bash install.sh
+  fix: exit 0 (168 s)
+  ok    c: the fix from TROUBLESHOOTING ends with exit 0
+  ok    c: the old folder's data is the user's again
+  ok    c: the new run re-ran deps in /opt/aivu, not ai or narration
+  ok    PATH lives in /opt/aivu and its units run from there
+  ok    PATH answers at https://10.77.0.6
+  ok    sign-in with the installer's answers works
+  ok    ./manage.sh health: 0 failed
+  ok    verify.sh --remote from this host
+  ok    no password in any log
+  warnings and failures seen (review against the docs): 2 distinct
+══ jammy-c: PASS ══

@@ -1,0 +1,43 @@
+__pycache__/
+*.pyc
+.venv/
+# uv's own Python, when the system has no 3.12 (deps.sh, Phase 16g).
+backend/.python/
+node_modules/
+.env
+.env.*
+!.env.example
+*.log
+dist/
+build/
+backend/uploads/
+backend/lancedb/
+backend/media/
+
+# Narration voices — downloaded by ./setup (~60 MB each), not vendored.
+backend/voices/
+# CPU embedder models (ADR-0009), downloaded on first use.
+backend/models/
+
+# Local pg_dump backups — contain real user data, never commit.
+backups/
+
+# Installer state, Incus test artefacts, Anki exports, one-off script snapshots.
+install.state.json
+*.apkg
+.incus/
+incus-*.log
+backend/backfill_ascii_diagrams.snapshot*.json
+
+# Playwright browsers live inside the venv (PLAYWRIGHT_BROWSERS_PATH=0).
+ms-playwright/
+.local-browsers/
+
+# Python / tooling caches.
+.pytest_cache/
+.ruff_cache/
+.svelte-kit/
+
+# Left by the installer when it moves PATH for a server install (Phase 16g).
+MOVED-TO-*.txt
+.aivu-moving-from

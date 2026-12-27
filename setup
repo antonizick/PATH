@@ -1,0 +1,36 @@
+#!/usr/bin/env bash
+# ════════════════════════════════════════════════════════════════════════════
+# PATH: dependency setup for the app folder (Python venv, frontend packages,
+# Chromium, narration voice)
+#
+#   ./setup            # create .env if missing, then run deps.sh's app layer
+#
+# One code path: this is `./deps.sh app` plus .env. It does NOT install system
+# packages (Docker, Node, ffmpeg, uv): run `./deps.sh` for those (or the full
+# `bash install.sh`). Does NOT start Postgres/backend/frontend: that is
+# ./deploy.sh's job. Run it once, or after pulling changes to the lockfiles.
+# ════════════════════════════════════════════════════════════════════════════
+set -euo pipefail
+
+ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+cd "$ROOT"
+
+if [[ ! -f .env ]]; then
+  cp .env.example .env
+  echo "✓ created .env from .env.example (edit secrets before any non-local use)"
+else
+  echo "✓ .env already present"
+fi
+
+if ./deps.sh check-system; then
+  ./deps.sh app
+else
+  echo
+  echo "System dependencies are missing (see above). Run ./deps.sh to install them" >&2
+  echo "(it prints every command first and asks for sudo only when needed), then ./setup again." >&2
+  ./deps.sh plan >&2
+  exit 1
+fi
+
+echo
+echo "✓ setup complete: run ./deploy.sh to start Postgres, backend, and frontend"

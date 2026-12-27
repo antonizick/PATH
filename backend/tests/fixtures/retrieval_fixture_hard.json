@@ -1,0 +1,679 @@
+{
+ "about": "Phase 16b hard retrieval fixture (2026-12-23). Self-written text, no copyrighted passages. 14 topic clusters of 4 sibling passages; every passage is a near miss for its siblings' queries, and each has two paraphrased queries that share few words with it. The original 24-query fixture (retrieval_fixture.json, ADR-0009) is kept so earlier numbers stay comparable.",
+ "passages": [
+  {
+   "id": "h000",
+   "text": "Mitochondria produce most of a cell's ATP through oxidative phosphorylation, using a proton gradient across their inner membrane to drive ATP synthase."
+  },
+  {
+   "id": "h001",
+   "text": "Ribosomes assemble proteins by reading messenger RNA three bases at a time and linking the matching amino acids into a chain."
+  },
+  {
+   "id": "h002",
+   "text": "The Golgi apparatus modifies, sorts and packages proteins received from the endoplasmic reticulum into vesicles bound for their final destinations."
+  },
+  {
+   "id": "h003",
+   "text": "Lysosomes contain acidic digestive enzymes that break down worn-out organelles, bacteria and food particles brought into the cell."
+  },
+  {
+   "id": "h010",
+   "text": "A binary search halves the remaining range of a sorted list at each step, so finding an item among a million entries takes about twenty comparisons."
+  },
+  {
+   "id": "h011",
+   "text": "A hash table maps keys to array positions with a hash function, giving average constant-time lookups but no ordering of its keys."
+  },
+  {
+   "id": "h012",
+   "text": "A linked list stores each element with a pointer to the next, making insertion at a known position cheap but random access slow."
+  },
+  {
+   "id": "h013",
+   "text": "A heap keeps its smallest or largest element at the root of a tree, so the next priority item can be removed in logarithmic time."
+  },
+  {
+   "id": "h020",
+   "text": "The Treaty of Westphalia in 1648 ended the Thirty Years' War and is often credited with establishing the idea of sovereign states."
+  },
+  {
+   "id": "h021",
+   "text": "The Congress of Vienna in 1815 redrew Europe's map after Napoleon's defeat and sought a balance of power among the great states."
+  },
+  {
+   "id": "h022",
+   "text": "The Treaty of Versailles in 1919 required Germany to accept responsibility for the First World War, give up territory and pay reparations."
+  },
+  {
+   "id": "h023",
+   "text": "The Peace of Augsburg in 1555 let German princes choose either Lutheranism or Catholicism for their own territories."
+  },
+  {
+   "id": "h030",
+   "text": "Inflation is a sustained rise in the general price level, which reduces how many goods each unit of currency can buy."
+  },
+  {
+   "id": "h031",
+   "text": "Deflation is a sustained fall in prices, which can encourage people to delay spending because goods will be cheaper later."
+  },
+  {
+   "id": "h032",
+   "text": "Interest rates set by a central bank influence borrowing costs; raising them tends to cool demand, while cutting them tends to stimulate it."
+  },
+  {
+   "id": "h033",
+   "text": "Gross domestic product measures the total market value of goods and services produced inside a country during a period."
+  },
+  {
+   "id": "h040",
+   "text": "Vitamin C is needed to build collagen, and a long shortage causes scurvy, with bleeding gums and slow wound healing."
+  },
+  {
+   "id": "h041",
+   "text": "Vitamin D helps the body absorb calcium, and a childhood shortage can lead to rickets, which softens and bends the bones."
+  },
+  {
+   "id": "h042",
+   "text": "Iron is a core part of haemoglobin, so too little of it reduces oxygen delivery and causes the tiredness known as anaemia."
+  },
+  {
+   "id": "h043",
+   "text": "Vitamin B12 is needed for nerve function and red blood cell formation, and strict vegans are advised to supplement it."
+  },
+  {
+   "id": "h050",
+   "text": "Newton's first law says an object keeps its state of rest or uniform motion unless a net force acts on it."
+  },
+  {
+   "id": "h051",
+   "text": "Newton's second law relates net force to mass and acceleration: a larger force on a lighter object produces a larger acceleration."
+  },
+  {
+   "id": "h052",
+   "text": "Newton's third law states that when one body exerts a force on another, the second exerts an equal and opposite force back."
+  },
+  {
+   "id": "h053",
+   "text": "Kepler's third law says the square of a planet's orbital period is proportional to the cube of its average distance from the Sun."
+  },
+  {
+   "id": "h060",
+   "text": "In Python, a list comprehension builds a new list from an iterable in one expression, optionally filtering items with an if clause."
+  },
+  {
+   "id": "h061",
+   "text": "A Python generator uses yield to produce values one at a time, keeping its state between calls and avoiding building the full sequence in memory."
+  },
+  {
+   "id": "h062",
+   "text": "A Python decorator is a function that wraps another function to add behaviour, applied with the at-sign syntax above the definition."
+  },
+  {
+   "id": "h063",
+   "text": "A Python context manager sets up and tears down a resource around a with block, even if an exception is raised inside it."
+  },
+  {
+   "id": "h070",
+   "text": "Stratus clouds form flat grey sheets low in the sky and often bring drizzle or a dull overcast day."
+  },
+  {
+   "id": "h071",
+   "text": "Cumulonimbus clouds are towering storm clouds that produce thunder, lightning, heavy rain and sometimes hail."
+  },
+  {
+   "id": "h072",
+   "text": "Cirrus clouds are thin, wispy strands of ice crystals high in the atmosphere, often a sign that weather will change within a day."
+  },
+  {
+   "id": "h073",
+   "text": "Cumulus clouds look like puffy cotton balls with flat bases and usually mean fair weather unless they keep growing taller."
+  },
+  {
+   "id": "h080",
+   "text": "A sonnet has fourteen lines, and the Petrarchan form divides them into an octave and a sestet with a turn between them."
+  },
+  {
+   "id": "h081",
+   "text": "A haiku is a three-line Japanese poem traditionally built from five, seven and five syllables, often evoking a season."
+  },
+  {
+   "id": "h082",
+   "text": "Blank verse is unrhymed iambic pentameter, the metre Shakespeare used for much of his dramatic dialogue."
+  },
+  {
+   "id": "h083",
+   "text": "A limerick has five lines with an AABBA rhyme scheme and a bouncy rhythm, and is usually humorous."
+  },
+  {
+   "id": "h090",
+   "text": "Sourdough bread rises through wild yeast and lactic acid bacteria in a fermented starter, giving it a tangy flavour and chewy crumb."
+  },
+  {
+   "id": "h091",
+   "text": "Baking powder contains an acid and a base that react when wet and heated, releasing carbon dioxide so quick breads and cakes rise."
+  },
+  {
+   "id": "h092",
+   "text": "Kneading develops gluten, the stretchy protein network in wheat dough that traps gas and gives bread its structure."
+  },
+  {
+   "id": "h093",
+   "text": "A roux is equal parts fat and flour cooked together and used to thicken sauces and soups such as béchamel and gumbo."
+  },
+  {
+   "id": "h100",
+   "text": "A VPN encrypts traffic between your device and a server, hiding its contents from the local network, though the VPN operator can still see where it goes."
+  },
+  {
+   "id": "h101",
+   "text": "Two-factor authentication asks for a second proof, such as a code from an app, so a stolen password alone is not enough to sign in."
+  },
+  {
+   "id": "h102",
+   "text": "A firewall filters network connections by rules about addresses, ports and protocols, blocking unwanted traffic before it reaches a machine."
+  },
+  {
+   "id": "h103",
+   "text": "Phishing tricks people into revealing credentials by imitating a trusted sender, usually through email or a fake login page."
+  },
+  {
+   "id": "h110",
+   "text": "The Krebs cycle, in the mitochondrial matrix, oxidises acetyl groups to carbon dioxide and captures electrons in NADH and FADH2."
+  },
+  {
+   "id": "h111",
+   "text": "Glycolysis splits one glucose molecule into two pyruvate molecules in the cytoplasm, yielding a small net gain of ATP without needing oxygen."
+  },
+  {
+   "id": "h112",
+   "text": "Fermentation regenerates NAD+ when oxygen is absent, turning pyruvate into lactate in muscles or into ethanol and carbon dioxide in yeast."
+  },
+  {
+   "id": "h113",
+   "text": "Photosynthesis uses light energy to convert carbon dioxide and water into glucose, with oxygen released as a by-product."
+  },
+  {
+   "id": "h120",
+   "text": "Compound interest earns interest on both the original deposit and the interest already added, so balances grow faster over time."
+  },
+  {
+   "id": "h121",
+   "text": "Diversification spreads investments across different assets so that a loss in any one has a smaller effect on the whole portfolio."
+  },
+  {
+   "id": "h122",
+   "text": "An index fund tracks a market benchmark and charges low fees because it does not pay analysts to pick individual stocks."
+  },
+  {
+   "id": "h123",
+   "text": "A credit score summarises a borrower's repayment history and debt levels, and lenders use it to decide approvals and rates."
+  },
+  {
+   "id": "h130",
+   "text": "The heart's left ventricle pumps oxygen-rich blood into the aorta, so its muscular wall is thicker than that of the right ventricle."
+  },
+  {
+   "id": "h131",
+   "text": "The kidneys filter blood to remove waste and excess water, producing urine and helping regulate blood pressure and salt balance."
+  },
+  {
+   "id": "h132",
+   "text": "The liver processes nutrients from digestion, makes bile, stores glycogen and neutralises many toxins."
+  },
+  {
+   "id": "h133",
+   "text": "The pancreas releases insulin and glucagon to control blood sugar, and also secretes digestive enzymes into the small intestine."
+  }
+ ],
+ "queries": [
+  {
+   "q": "Which organelle supplies the chemical energy currency a cell spends?",
+   "relevant": "h000"
+  },
+  {
+   "q": "How does a proton gradient get turned into usable cellular fuel?",
+   "relevant": "h000"
+  },
+  {
+   "q": "Where in a cell are amino acids joined according to a genetic message?",
+   "relevant": "h001"
+  },
+  {
+   "q": "What reads codons and builds a polypeptide?",
+   "relevant": "h001"
+  },
+  {
+   "q": "Which structure labels and ships finished proteins to where they are needed?",
+   "relevant": "h002"
+  },
+  {
+   "q": "What sorts molecules into little bubbles for delivery after they leave the rough ER?",
+   "relevant": "h002"
+  },
+  {
+   "q": "What compartment acts as the cell's recycling and waste-disposal unit?",
+   "relevant": "h003"
+  },
+  {
+   "q": "Which acidic sacs digest old parts and engulfed microbes?",
+   "relevant": "h003"
+  },
+  {
+   "q": "How can a sorted list of a million items be searched in roughly twenty looks?",
+   "relevant": "h010"
+  },
+  {
+   "q": "Why does cutting the candidate range in half every time make lookups fast?",
+   "relevant": "h010"
+  },
+  {
+   "q": "Which structure finds values almost instantly by computing an index from the key, without keeping them in order?",
+   "relevant": "h011"
+  },
+  {
+   "q": "What data structure trades ordering for near-constant retrieval speed?",
+   "relevant": "h011"
+  },
+  {
+   "q": "Why is it quick to splice a new item into a chain of nodes but slow to jump to the fiftieth one?",
+   "relevant": "h012"
+  },
+  {
+   "q": "What sequence type keeps references from one item to its successor?",
+   "relevant": "h012"
+  },
+  {
+   "q": "Which tree arrangement lets a scheduler always grab the most urgent task quickly?",
+   "relevant": "h013"
+  },
+  {
+   "q": "How is the extreme value kept at the top of a partially ordered tree?",
+   "relevant": "h013"
+  },
+  {
+   "q": "Which seventeenth-century settlement is linked to the origin of independent nation-states?",
+   "relevant": "h020"
+  },
+  {
+   "q": "What agreement closed a long religious conflict in central Europe in 1648?",
+   "relevant": "h020"
+  },
+  {
+   "q": "Which gathering rearranged the continent after the French emperor fell?",
+   "relevant": "h021"
+  },
+  {
+   "q": "How did the victors try to keep any one country from dominating Europe after 1815?",
+   "relevant": "h021"
+  },
+  {
+   "q": "Which postwar settlement made Germany pay and lose land after 1918?",
+   "relevant": "h022"
+  },
+  {
+   "q": "What peace terms assigned blame and compensation after the Great War?",
+   "relevant": "h022"
+  },
+  {
+   "q": "Which sixteenth-century arrangement allowed rulers to pick their realm's Christian denomination?",
+   "relevant": "h023"
+  },
+  {
+   "q": "How did the Holy Roman Empire's princes settle the question of Lutheran or Catholic worship?",
+   "relevant": "h023"
+  },
+  {
+   "q": "Why does the same banknote purchase less each year when prices climb across the economy?",
+   "relevant": "h030"
+  },
+  {
+   "q": "What do we call the broad, lasting increase in what things cost?",
+   "relevant": "h030"
+  },
+  {
+   "q": "What happens to spending habits when everything is expected to get cheaper next month?",
+   "relevant": "h031"
+  },
+  {
+   "q": "Why might falling prices across an economy slow consumer purchases?",
+   "relevant": "h031"
+  },
+  {
+   "q": "How does a national bank slow down or speed up the economy using the price of loans?",
+   "relevant": "h032"
+  },
+  {
+   "q": "What lever makes mortgages dearer to cool a hot market?",
+   "relevant": "h032"
+  },
+  {
+   "q": "Which statistic adds up everything a nation makes in a year?",
+   "relevant": "h033"
+  },
+  {
+   "q": "How do economists measure the size of a country's output?",
+   "relevant": "h033"
+  },
+  {
+   "q": "Which nutrient's absence made sailors' gums bleed on long voyages?",
+   "relevant": "h040"
+  },
+  {
+   "q": "What deficiency disease comes from too little citrus-type nutrient?",
+   "relevant": "h040"
+  },
+  {
+   "q": "Which nutrient made from sunlight on skin keeps children's legs from bowing?",
+   "relevant": "h041"
+  },
+  {
+   "q": "What deficiency softens growing bones because calcium is poorly absorbed?",
+   "relevant": "h041"
+  },
+  {
+   "q": "Why does a lack of a certain mineral leave people pale and exhausted?",
+   "relevant": "h042"
+  },
+  {
+   "q": "Which element carried in red blood cells is behind the most common form of low blood count?",
+   "relevant": "h042"
+  },
+  {
+   "q": "Which vitamin found almost only in animal foods must be taken as a pill by people who avoid them entirely?",
+   "relevant": "h043"
+  },
+  {
+   "q": "What nutrient's deficiency can cause numb hands and large immature blood cells?",
+   "relevant": "h043"
+  },
+  {
+   "q": "Why does a hockey puck keep gliding on smooth ice until something stops it?",
+   "relevant": "h050"
+  },
+  {
+   "q": "What principle says things resist changes to how they are moving?",
+   "relevant": "h050"
+  },
+  {
+   "q": "How does pushing harder on a lighter cart change how fast it speeds up?",
+   "relevant": "h051"
+  },
+  {
+   "q": "Which equation links the push applied, the stuff being pushed and the resulting change in velocity?",
+   "relevant": "h051"
+  },
+  {
+   "q": "Why does a rocket move forward when it throws exhaust backward?",
+   "relevant": "h052"
+  },
+  {
+   "q": "What rule says every push is met by a matching push in the other direction?",
+   "relevant": "h052"
+  },
+  {
+   "q": "How is the length of a planet's year tied to how far it is from the star?",
+   "relevant": "h053"
+  },
+  {
+   "q": "Which relation links orbit time and orbit size for bodies circling the Sun?",
+   "relevant": "h053"
+  },
+  {
+   "q": "What one-line syntax creates a list by transforming and screening another sequence?",
+   "relevant": "h060"
+  },
+  {
+   "q": "How can I make a new array of squares of the even numbers in a single expression?",
+   "relevant": "h060"
+  },
+  {
+   "q": "Which kind of function hands back items lazily and remembers where it stopped?",
+   "relevant": "h061"
+  },
+  {
+   "q": "How do I stream a huge sequence without storing all of it at once?",
+   "relevant": "h061"
+  },
+  {
+   "q": "What lets me add logging around a function without editing its body?",
+   "relevant": "h062"
+  },
+  {
+   "q": "Which feature uses an at-symbol line to wrap one callable inside another?",
+   "relevant": "h062"
+  },
+  {
+   "q": "How do I make sure a file is closed automatically no matter what goes wrong?",
+   "relevant": "h063"
+  },
+  {
+   "q": "Which construct guarantees cleanup code runs after a block finishes or fails?",
+   "relevant": "h063"
+  },
+  {
+   "q": "Which low, featureless grey layer gives gloomy light drizzle?",
+   "relevant": "h070"
+  },
+  {
+   "q": "What do you call an even blanket of cloud that hides the sun without heavy rain?",
+   "relevant": "h070"
+  },
+  {
+   "q": "Which huge vertical cloud brings thunderstorms and ice pellets?",
+   "relevant": "h071"
+  },
+  {
+   "q": "What kind of cloud builds up miles high before a lightning storm?",
+   "relevant": "h071"
+  },
+  {
+   "q": "Which feathery high-altitude streaks hint at an approaching front?",
+   "relevant": "h072"
+  },
+  {
+   "q": "What are the delicate frozen-crystal clouds near the top of the troposphere?",
+   "relevant": "h072"
+  },
+  {
+   "q": "Which fluffy white clouds with flat bottoms usually signal a pleasant afternoon?",
+   "relevant": "h073"
+  },
+  {
+   "q": "What are the cotton-like heaps seen on sunny days?",
+   "relevant": "h073"
+  },
+  {
+   "q": "How many lines make up a short Italian-style love poem, and where does the argument shift?",
+   "relevant": "h080"
+  },
+  {
+   "q": "Which fixed verse form splits into eight lines then six?",
+   "relevant": "h080"
+  },
+  {
+   "q": "Which tiny poem pattern counts syllables in a five-seven-five shape?",
+   "relevant": "h081"
+  },
+  {
+   "q": "What brief nature-focused verse comes from Japan?",
+   "relevant": "h081"
+  },
+  {
+   "q": "Which rhythm without end-rhyme dominates the Bard's plays?",
+   "relevant": "h082"
+  },
+  {
+   "q": "What do we call ten-syllable lines with alternating weak and strong beats and no rhyming?",
+   "relevant": "h082"
+  },
+  {
+   "q": "Which silly five-line verse rhymes first, second and fifth lines together?",
+   "relevant": "h083"
+  },
+  {
+   "q": "What comic poem form has a jaunty anapestic beat?",
+   "relevant": "h083"
+  },
+  {
+   "q": "Why does a loaf leavened without packet yeast taste sharp and a little sour?",
+   "relevant": "h090"
+  },
+  {
+   "q": "What kind of dough culture is kept alive and fed with flour and water?",
+   "relevant": "h090"
+  },
+  {
+   "q": "How does a cake get lift without waiting for dough to ferment?",
+   "relevant": "h091"
+  },
+  {
+   "q": "What leavening mix gives off gas as soon as it meets liquid and oven heat?",
+   "relevant": "h091"
+  },
+  {
+   "q": "Why do bakers work dough by hand for several minutes?",
+   "relevant": "h092"
+  },
+  {
+   "q": "What elastic web forms when flour proteins are stretched and folded?",
+   "relevant": "h092"
+  },
+  {
+   "q": "How do cooks thicken a white sauce using butter and wheat?",
+   "relevant": "h093"
+  },
+  {
+   "q": "Which paste of cooked fat and flour is the base of a creamy milk sauce?",
+   "relevant": "h093"
+  },
+  {
+   "q": "Does a tunnelled connection stop the coffee-shop wifi owner from reading my browsing?",
+   "relevant": "h100"
+  },
+  {
+   "q": "Who can still observe my destinations when my traffic is routed through a private tunnel?",
+   "relevant": "h100"
+  },
+  {
+   "q": "Why does adding a one-time code protect an account even if the password leaks?",
+   "relevant": "h101"
+  },
+  {
+   "q": "What extra login step uses something you have in addition to something you know?",
+   "relevant": "h101"
+  },
+  {
+   "q": "What blocks incoming connections to ports nobody asked to open?",
+   "relevant": "h102"
+  },
+  {
+   "q": "Which defence decides which packets may pass according to a rule list?",
+   "relevant": "h102"
+  },
+  {
+   "q": "How do attackers get passwords by pretending to be your bank?",
+   "relevant": "h103"
+  },
+  {
+   "q": "What is the name for fraudulent messages that lure you onto look-alike sign-in sites?",
+   "relevant": "h103"
+  },
+  {
+   "q": "Where does the series of reactions that burns acetyl units and loads electron carriers take place?",
+   "relevant": "h110"
+  },
+  {
+   "q": "Which pathway turns acetyl-CoA into carbon dioxide while filling NADH?",
+   "relevant": "h110"
+  },
+  {
+   "q": "Which sugar-splitting pathway works even when oxygen is absent?",
+   "relevant": "h111"
+  },
+  {
+   "q": "How does a cell get a little energy from glucose before the mitochondria are involved?",
+   "relevant": "h111"
+  },
+  {
+   "q": "Why do hard-working muscles produce lactic acid when breath cannot keep up?",
+   "relevant": "h112"
+  },
+  {
+   "q": "How does yeast make alcohol and bubbles without air?",
+   "relevant": "h112"
+  },
+  {
+   "q": "How do green plants build sugar from air and water?",
+   "relevant": "h113"
+  },
+  {
+   "q": "What process in leaves captures sunshine to make food and releases a breathable gas?",
+   "relevant": "h113"
+  },
+  {
+   "q": "Why does money left in an account snowball when earnings are reinvested?",
+   "relevant": "h120"
+  },
+  {
+   "q": "What makes savings increase more quickly each year than a flat yearly payout?",
+   "relevant": "h120"
+  },
+  {
+   "q": "Why is putting eggs in many baskets safer for a nest egg?",
+   "relevant": "h121"
+  },
+  {
+   "q": "How does owning many unrelated holdings reduce the damage from one failing?",
+   "relevant": "h121"
+  },
+  {
+   "q": "Which cheap fund simply mirrors a broad list of companies?",
+   "relevant": "h122"
+  },
+  {
+   "q": "Why do passive funds cost investors less than managers who choose shares?",
+   "relevant": "h122"
+  },
+  {
+   "q": "What number tells banks how reliably you have paid back past loans?",
+   "relevant": "h123"
+  },
+  {
+   "q": "How do lenders judge whether to lend and at what price?",
+   "relevant": "h123"
+  },
+  {
+   "q": "Which chamber sends blood around the body and therefore has the strongest walls?",
+   "relevant": "h130"
+  },
+  {
+   "q": "Why is one lower heart chamber more muscular than its neighbour?",
+   "relevant": "h130"
+  },
+  {
+   "q": "Which paired organs clean the blood and make urine?",
+   "relevant": "h131"
+  },
+  {
+   "q": "How does the body get rid of surplus fluid and nitrogen waste?",
+   "relevant": "h131"
+  },
+  {
+   "q": "Which large organ produces the fluid that helps break down fats and detoxifies substances?",
+   "relevant": "h132"
+  },
+  {
+   "q": "Where does the body keep a reserve of glucose and clear out harmful chemicals?",
+   "relevant": "h132"
+  },
+  {
+   "q": "Which gland balances glucose levels with two opposing hormones?",
+   "relevant": "h133"
+  },
+  {
+   "q": "What organ both regulates sugar and sends enzymes into the gut?",
+   "relevant": "h133"
+  }
+ ]
+}

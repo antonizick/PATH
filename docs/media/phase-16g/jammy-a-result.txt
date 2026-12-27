@@ -1,0 +1,19 @@
+══ stranger: jammy a (2026-12-27 01:30 CST) ══
+VM aivu-test-stranger-jammy-a at 10.77.0.97
+  user sam, home /home/sam mode 750 (distribution default)
+  readme.sh:
+      git clone https://github.com/antonizick/aivu.git
+      cd aivu
+      bash install.sh
+  readme: exit 0 (492 s)
+  ok    a: the install ended with exit 0
+  ok    a: the move was offered before any step
+  ok    a: ~/aivu is kept with a MOVED-TO note
+  ok    PATH lives in /opt/aivu and its units run from there
+  ok    PATH answers at https://10.77.0.97
+  ok    sign-in with the installer's answers works
+  ok    ./manage.sh health: 0 failed
+  ok    verify.sh --remote from this host
+  ok    no password in any log
+  warnings and failures seen (review against the docs): 0 distinct
+══ jammy-a: PASS ══

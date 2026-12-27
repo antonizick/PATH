@@ -1,0 +1,52 @@
+# install.sh transcript: aborted
+# Recorded with the mocked step library (install/tests/mock-steps.sh):
+# every question and message is real; steps only say "(mock)" what they will do.
+
+$ bash install.sh --exposure=local --ai=openrouter --admin-email=sam@example.com --admin-password-file=~/admin-password.txt --narration=piper --no-demo
+
+══ PATH installer ══
+
+This machine: Ubuntu 24.04.1 LTS, 8 CPU cores, 15 GB memory, 40 GB free disk
+              No NVIDIA GPU found
+How will people reach this PATH? → Only this computer (from --exposure)
+How should PATH think? → OpenRouter (from --ai)
+Admin email → sam@example.com (from --admin-email)
+Admin password → read from ~/admin-password.txt
+Narration voice → Piper (from --narration)
+Demo course → no (from --no-demo)
+
+Your answers
+  Reach PATH:    Only this computer
+  AI:            OpenRouter
+  Admin:         sam@example.com
+  Narration:     Piper
+  Demo course:   no
+  Install type:  local, in ~/aivu
+
+What happens next
+  1. Install system packages and PATH's dependencies  * changes system settings
+  2. Set up the AI provider
+  3. Set up the narration voice
+  4. Start PATH and make it start at boot
+  5. Create the admin account
+  6. Check that everything works, end to end
+
+  * These steps install packages or change system-wide settings, so they may
+    ask for your sudo password. Everything else stays inside ~/aivu.
+Start the install? [Y/n]: 
+
+▸ Install system packages and PATH's dependencies
+✗ Install system packages and PATH's dependencies failed: could not reach download.docker.com (timed out after 30 s)
+  Why:  A download or a connection to the internet failed.
+  Fix:  Check that this machine is online (`curl -I https://github.com`), and that any proxy or firewall allows outgoing HTTPS; then retry.
+[r]etry, [s]kip this step, or [a]bort? [r]: r
+
+▸ Install system packages and PATH's dependencies
+✗ Install system packages and PATH's dependencies failed: could not reach download.docker.com (timed out after 30 s)
+  Why:  A download or a connection to the internet failed.
+  Fix:  Check that this machine is online (`curl -I https://github.com`), and that any proxy or firewall allows outgoing HTTPS; then retry.
+[r]etry, [s]kip this step, or [a]bort? [r]: a
+
+Stopped. Nothing finished so far is lost: fix the problem above, then run
+bash install.sh again and it continues with this step.
+[exit 3]

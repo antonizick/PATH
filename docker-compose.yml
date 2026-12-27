@@ -1,0 +1,123 @@
+# PATH — full-stack compose. Postgres is always useful; backend/frontend are in
+# the "app" profile so local dev can run them natively (hot reload, easy Ollama
+# access) while still offering a one-shot containerized stack for EC2.
+#
+#   docker compose up -d db                 # just Postgres (deploy.sh default)
+#   docker compose --profile app up -d      # full stack in containers
+#   docker compose --profile gpu up -d      # + XTTS voice cloning (needs a GPU)
+#
+# Narration works with NO extra services: Piper is bundled into the backend
+# image (CPU-only). The xtts profile is purely an upgrade for hosts that have a
+# GPU — select it in Admin -> Model Router -> Speech.
+#
+# Standing loopback rule (docs/history/DEPLOYMENT_PLAN.md §6.3.1 / §9 Phase 2, SECURITY.md):
+# any service that doesn't need to be reached from another host binds
+# 127.0.0.1:<port>:<container-port>, never a bare <port>:<container-port>.
+# Docker's port publishing inserts a DNAT rule ahead of `ufw`, so `ufw` alone
+# cannot close a bare-published port — the bind itself has to be loopback.
+# Any future image-generation port must be born this
+# way when it's added — do not give it a bare publish "to get it working" and
+# loopback-scope it later.
+
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: ${DB_CONTAINER:-path-db}
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-path}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-path}
+      POSTGRES_DB: ${POSTGRES_DB:-path}
+    ports:
+      # Loopback only — see the standing rule above. Postgres isn't on the
+      # alpha funnel path, so this has zero impact on remote testers.
+      - "127.0.0.1:${DB_PORT:-5433}:5432"
+    volumes:
+      - path_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-path}"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  backend:
+    profiles: ["app"]
+    build: ./backend
+    container_name: path-backend
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      # Inside the container, reach Postgres by service name and Ollama via host.
+      # install.sh never uses this "app" profile (ADR-0020): it runs the backend
+      # natively so Ollama can stay loopback-only. A loopback-only Ollama (the
+      # default, and what server installs pin) refuses this container; point
+      # OLLAMA_BASE_URL_CONTAINER at an Ollama it can reach, or use a hosted provider.
+      DATABASE_URL: postgresql://${POSTGRES_USER:-path}:${POSTGRES_PASSWORD:-path}@db:5432/${POSTGRES_DB:-path}
+      OLLAMA_BASE_URL: ${OLLAMA_BASE_URL_CONTAINER:-http://host.docker.internal:11434}
+      JWT_SECRET: ${JWT_SECRET:-dev-secret-change-me}
+      ADMIN_EMAIL: ${ADMIN_EMAIL:-admin@path.local}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:-changeme}
+      LOCAL_MODE: ${LOCAL_MODE:-true}
+      FRONTEND_ORIGIN: ${FRONTEND_ORIGIN:-http://localhost:8111}
+    ports:
+      # Loopback only (S1), like every other publish in this file.
+      - "127.0.0.1:8110:8110"
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+
+  frontend:
+    profiles: ["app"]
+    build: ./frontend
+    container_name: path-frontend
+    restart: unless-stopped
+    depends_on:
+      - backend
+    environment:
+      PUBLIC_API_BASE: ${PUBLIC_API_BASE:-http://localhost:8110}
+    ports:
+      - "127.0.0.1:8111:8111"
+
+  xtts:
+    profiles: ["gpu"]
+    build: ./docker/xtts
+    container_name: path-xtts
+    restart: unless-stopped
+    ports:
+      # Loopback only — see the standing rule above. An XTTS instance started
+      # outside this compose file is not covered by this bind.
+      - "127.0.0.1:8300:8300"
+    volumes:
+      - path_xtts_models:/root/.local/share/tts
+      - path_xtts_refs:/app/uploads
+    environment:
+      # Set PATH's Speech lane to "xtts" in Admin -> Model Router to use this.
+      COQUI_TOS_AGREED: "1"
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS http://localhost:8300/api/references || exit 1"]
+      interval: 15s
+      timeout: 5s
+      retries: 20
+      start_period: 180s   # first boot downloads the ~1.9 GB XTTS v2 model
+
+# Pinned (not project-prefixed) names. Compose otherwise prefixes volume
+# names with the project name derived from this directory ("PATH" ->
+# "path"), producing "path_path_pgdata" — while deploy.sh's `docker run`
+# fallback (no Compose available) uses the literal "path_pgdata". Pinning
+# here makes both paths always resolve to the same volume instead of
+# silently diverging onto two different, both-plausible-looking databases.
+volumes:
+  path_pgdata:
+    name: ${DB_VOLUME:-path_pgdata}
+  path_xtts_models:
+    name: path_xtts_models
+  path_xtts_refs:
+    name: path_xtts_refs

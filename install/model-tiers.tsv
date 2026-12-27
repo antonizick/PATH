@@ -1,0 +1,17 @@
+# Local model tiers by video memory (spec §10.2 R1, Phase 04, ADR-0026). One
+# data file for the installer (install/lib/questions.sh tier_lookup, plain bash)
+# and the backend (backend/app/providers/tiers.py, Admin -> Model Router).
+#
+# Every model name and download size was checked against the Ollama registry
+# (registry.ollama.ai manifests) on 2026-12-22 16:10 CST. tok/s are generation
+# speed measured on the reference machine (RTX 2070 Max-Q 8 GB, 12-thread CPU,
+# Ollama, 200-token answers, warm model) on 2026-12-22: the cpu row with the GPU
+# disabled (num_gpu 0). "-" = not measured (no such hardware here); the
+# installer then leaves the figure out. Edit freely; this file is data.
+#
+# Columns (tab-separated):
+# tier  min_vram_mb  label  download_gb  professor  fast  embed  professor_tok_s  fast_tok_s  note
+cpu	0	CPU only	4.1	qwen3:4b-instruct	qwen3:1.7b	nomic-embed-text	10.7	22.4	Slow: a lesson takes minutes. Hosted AI is the better choice here.
+8gb	7500	~8 GB GPU	8.0	qwen3:8b	qwen3:4b-instruct	nomic-embed-text	43.2	73.2	Measured set of the reference machine. Professor and fast swap in VRAM.
+12gb	11500	~12-16 GB GPU	12.1	qwen3:14b	qwen3:4b-instruct	nomic-embed-text	-	-	Fits 16 GB together; on 12 GB the lanes swap.
+24gb	23000	24 GB+ GPU	20.5	qwen3.6:27b	qwen3:4b-instruct	nomic-embed-text	-	-	The original PATH defaults' Professor; all three stay loaded.

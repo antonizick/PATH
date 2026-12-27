@@ -1,0 +1,21 @@
+# False positives: the well-known example TOTP secret in the API_REFERENCE.md sample response (not a credential).
+8749f65b7f59073b21afa989f92b3a13c15ccb56:API_REFERENCE.md:generic-api-key:113
+8749f65b7f59073b21afa989f92b3a13c15ccb56:API_REFERENCE.md:generic-api-key:115
+# False positives found in Phase 07 (scan of HEAD history): a vendor GPG key fingerprint (public, pinned on purpose),
+# a code comment mentioning "key", and the obviously fake test key "sk-or-v1-0123456789abcdefSECRET".
+2c940fbe5118d1ce6158b438de4004e40b6c44d5:backend/app/routers/admin.py:generic-api-key:100
+2c940fbe5118d1ce6158b438de4004e40b6c44d5:backend/tests/test_openai_compat.py:generic-api-key:22
+c0ea367c8bba927b2c3568d8d4b2988e2fa62c43:deps.sh:generic-api-key:52
+# Phase 07 tests: obviously fake keys (sk-or-v1-TESTKEY..., sk-or-v1-0123456789abcdefSECRET) used to prove keys never reach argv or logs.
+05f6c1c88cba3472daa45c1e5a2c92cec7003cc1:install/tests/ai.sh:generic-api-key:123
+05f6c1c88cba3472daa45c1e5a2c92cec7003cc1:backend/tests/test_installer_ai.py:generic-api-key:18
+# Phase 08 tests: obviously fake keys, since renamed so they no longer match (history only).
+572b588b0e1eaf8a827bcaf94b618350f02b1141:install/tests/narration.sh:generic-api-key:59
+f6fcbc5177b3ddf1c47e03a81306815652b64ef4:backend/tests/test_narration.py:generic-api-key:33
+f6fcbc5177b3ddf1c47e03a81306815652b64ef4:backend/tests/test_narration.py:generic-api-key:34
+# Phase 09: Caddy's apt-repository signing-key fingerprint, public and pinned on purpose (deps.sh CADDY_KEY_FPR).
+7083f7e4ef121767ce0407bdcb20b4221d20b48a:deps.sh:generic-api-key:55
+# False positives found in Phase 10: verify check 15's throwaway registration password, sent only to be refused
+# (generated at run time since the next commit).
+5dde0f0b0208b2a2e348e81ea68e57426336ebd1:backend/app/verify/checks.py:generic-api-key:610
+5dde0f0b0208b2a2e348e81ea68e57426336ebd1:backend/app/verify/checks.py:generic-api-key:611
